@@ -15,7 +15,7 @@ public class admins_codesDAO {
 
     public boolean insertAdminCode (AdminCode ac){
 
-        String query = "INSERT INTO ADMINS_CODES (CODE, USED) VALUES (?,?)";
+        String query = "INSERT INTO ADMINS_CODES (CODE, USED) VALUES (?,NULL)";
 
         try {
 
@@ -23,7 +23,7 @@ public class admins_codesDAO {
             PreparedStatement ps = conn.prepareStatement(query);
 
             ps.setString(1, ac.getCode());
-            ps.setInt(2, ac.getUsed());
+            //ps.setInt(2, ac.getUsed());
 
             return ps.executeUpdate() > 0;
 
@@ -94,5 +94,8 @@ public class admins_codesDAO {
             return false;
         }
     }
+    
+    
 
+    
 }

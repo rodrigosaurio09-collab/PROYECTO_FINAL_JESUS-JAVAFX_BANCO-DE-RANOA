@@ -5,7 +5,7 @@
 
 <VBox
 xmlns:fx="http://javafx.com/fxml"
-fx:controller="com,proyecto.controllers.ProductController"
+fx:controller="com.proyecto.controllers.ProductController"
 >
 
 <Label text= "ADMINISTRACIÓN DE PRODUCTOS"/>
@@ -30,5 +30,31 @@ fx:controller="com,proyecto.controllers.ProductController"
 
 <Button text="Eliminar" onAction="#delete"/>
  </hBox>
+
+ <TableView>
+    fx:id="ProductsTable"
+
+    <TableColumn
+        text="ID"
+        fx:id="colId"
+        prefWidth="80"
+    />
+        <TableColumn
+        text="Nombre"
+        fx:id="colName"
+        prefWidth="250"
+    />
+        <TableColumn
+        text="precio"
+        fx:id="colPrice"
+        prefWidth="120"
+    />
+        <TableColumn
+        text="Cantidad"
+        fx:id="colQuantity"
+        prefWidth="120"
+    />
+    
+ </TableView>
 
 </VBox>

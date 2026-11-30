@@ -44,10 +44,10 @@ public class Product {
     }
 
     //price
-    public double getprice(){
+    public double getPrice(){
         return this.id;
     }
-    public double setprice(){
+    public double setPrice(){
         return this.id;
     }
 

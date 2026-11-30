@@ -13,6 +13,8 @@ import com.proyecto.models.Transfer;
 
 public class transfersDAO {
 
+
+//Create
     public boolean insertTransfer (Transfer tr){
 
         //TRANS_DATE se llena sola (CURRENT_TIMESTAMP)
@@ -36,7 +38,7 @@ public class transfersDAO {
             return false;
         }
     }
-
+//Read
     public List<Transfer> getAllTransfers(){
         List<Transfer> transfers = new ArrayList<>();
         String query = "SELECT * FROM TRANSFERS";
@@ -59,7 +61,7 @@ public class transfersDAO {
         }
         return transfers;
     }
-
+//Update
     public boolean updateTransfer(Transfer tr){
         String query = "UPDATE TRANSFERS SET ID_AC_ORIGIN = ?, ID_AC_DEST = ?, ID_CLIENT_CODE = ?, AMOUNT = ? WHERE ID_TRANS = ?";
         try {
@@ -81,7 +83,7 @@ public class transfersDAO {
             return false;
         }
     }
-
+//Delete
     public boolean deleteTransfer(int id){
         String query = "DELETE FROM TRANSFERS WHERE ID_TRANS = ?";
         try {

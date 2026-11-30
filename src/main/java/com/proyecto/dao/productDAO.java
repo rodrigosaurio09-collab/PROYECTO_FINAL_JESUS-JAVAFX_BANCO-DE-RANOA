@@ -22,6 +22,7 @@ import com.proyecto.models.Product;
 
 public class productDAO {
 
+    //CREATE
     public boolean insertProduct (Product prd){
 
         String query = "INSERT INTO productos " + "(nombre, precio, cantidad) " + "VALUES(?,?,?)";
@@ -48,6 +49,7 @@ public class productDAO {
     
     }
 
+    //READ
     public List<Product> getAllProducts(){
         List<Product> products = new ArrayList<>();
         String query = "SELECT * PRODUCTOS ";
@@ -75,8 +77,9 @@ public class productDAO {
 
     }
 
+    //UPDATE
     public boolean updateProduct(Product prd){
-        String query = "UPDATE productos " + "SET nombre = ?" + "EHERE id = ?";
+        String query = "UPDATE productos " + "SET nombre = ?" + "WHERE id = ?";
         try {
 
             Connection conn = dbConnect.connect();
@@ -98,6 +101,30 @@ public class productDAO {
 
         }
         
+    }
+
+    //DELETE
+    public boolean deleteProduct(int id){
+        String query = "DELETE productos " + "WHERE id = ?";
+
+         try {
+
+            Connection conn = dbConnect.connect();
+            PreparedStatement ps = conn.prepareStatement(query);
+
+            //inyectando datos a query
+            ps.setInt(1,id);
+
+
+            return ps.executeUpdate() > 0;
+
+        }catch (SQLException e){
+            System.out.println("FALLO AL ELIMINAR PRODUCTO");
+            e.printStackTrace();
+            return false;
+
+        }
+
     }
 
 }
