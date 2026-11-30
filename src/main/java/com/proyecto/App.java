@@ -21,17 +21,7 @@ import com.proyecto.database.dbConnect;
 
 public class App extends Application {
     @Override
-    public void start(Stage stage) {
-        
-        
-        try {
-            Connection conn = dbConnect.connect();
-            System.out.println("todo jala.");
-            
-            } catch (Exception e) {
-                e.printStackTrace();
-                System.out.println("No se pudo conectar a la base de datos: " + e.getMessage());
-            }
+    public void start(Stage stage){
             
             /**
             /*
@@ -146,34 +136,20 @@ public class App extends Application {
         layout.setSpacing(10);  
         
         */
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/pages/Login.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/pages/products_view.fxml"));
         Parent root;
         try {
             root = loader.load();
         } catch (Exception e) {
          System.out.println("Error loading FXML: " + e.getMessage());
+         e.printStackTrace();
             return;
         }
     
-    
-    
         Scene scene = new Scene(root, 800, 600);    
-        stage.setScene(scene);
-        stage.show();
         scene.getStylesheets().add(getClass().getResource("/CSS/styles.css").toExternalForm());
-
-
-        // Scene scene = new Scene(layout, 800, 600);
-
-
-
-        var javaVersion = SystemInfo.javaVersion();
-        var javafxVersion = SystemInfo.javafxVersion();
-
-        var label = new Label("Hello, JavaFX " + javafxVersion + ", running on Java " + javaVersion + "."+ " VALGO PURA VERGA, YA TENGO C1, NO TENGO QUE PAGARLO ");
         stage.setScene(scene);
         stage.show();
-
     }
 
 

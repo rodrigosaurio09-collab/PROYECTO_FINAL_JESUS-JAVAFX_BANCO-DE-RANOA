@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx..scene.control.*?>
-<?import javafx..scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
 <VBox
 xmlns:fx="http://javafx.com/fxml"
@@ -22,17 +22,18 @@ fx:controller="com.proyecto.controllers.ProductController"
 
 </GridPane>  
 
- <hBox>
+ <HBox>
 
 <Button text="Guardar" onAction="#create"/>
 
 <Button text="Actualizar" onAction="#update"/>
 
 <Button text="Eliminar" onAction="#delete"/>
- </hBox>
+ </HBox>
 
- <TableView>
-    fx:id="ProductsTable"
+ <TableView
+ fx:id="productsTable"
+ >
 
     <TableColumn
         text="ID"
