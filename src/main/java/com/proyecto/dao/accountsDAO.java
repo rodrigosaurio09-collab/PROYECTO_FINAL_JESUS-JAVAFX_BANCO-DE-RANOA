@@ -1,9 +1,9 @@
 package com.proyecto.dao;
 
 import java.sql.Connection;
-import java.sql.SQLException;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,14 +13,12 @@ import com.proyecto.models.Account;
 
 public class accountsDAO {
 
-    public boolean insertAccount (Account acc){
-
+    // CREATE
+    public boolean insertAccount(Account acc) {
         String query = "INSERT INTO ACCOUNTS (ID_CLIENT, ACCOUNT_NUMBER, BALANCE) VALUES (?,?,?)";
 
-        try {
-
-            Connection conn = dbConnect.connect();
-            PreparedStatement ps = conn.prepareStatement(query);
+        try (Connection conn = dbConnect.connect();
+             PreparedStatement ps = conn.prepareStatement(query)) {
 
             ps.setInt(1, acc.getIdClient());
             ps.setString(2, acc.getAccountNumber());
@@ -28,42 +26,40 @@ public class accountsDAO {
 
             return ps.executeUpdate() > 0;
 
-        }catch (SQLException e){
+        } catch (SQLException e) {
             System.out.println("FALLO AL INSERTAR CUENTA");
             e.printStackTrace();
             return false;
         }
     }
 
-    public List<Account> getAllAccounts(){
+    // READ
+    public List<Account> getAllAccounts() {
         List<Account> accounts = new ArrayList<>();
         String query = "SELECT * FROM ACCOUNTS";
 
-        try{
+        try (Connection conn = dbConnect.connect();
+             PreparedStatement ps = conn.prepareStatement(query);
+             ResultSet rs = ps.executeQuery()) {
 
-            Connection conn = dbConnect.connect();
-            PreparedStatement ps = conn.prepareStatement(query);
-
-            ResultSet rs = ps.executeQuery();
-
-            while(rs.next()){
+            while (rs.next()) {
                 Account acc = new Account(rs.getInt("ID_AC"), rs.getInt("ID_CLIENT"), rs.getString("ACCOUNT_NUMBER"), rs.getDouble("BALANCE"));
                 accounts.add(acc);
             }
 
-        }catch(SQLException e) {
+        } catch (SQLException e) {
             System.out.println("FALLO LA CARGA DE CUENTAS");
             e.printStackTrace();
         }
         return accounts;
     }
 
-    public boolean updateAccount(Account acc){
+    // UPDATE
+    public boolean updateAccount(Account acc) {
         String query = "UPDATE ACCOUNTS SET ID_CLIENT = ?, ACCOUNT_NUMBER = ?, BALANCE = ? WHERE ID_AC = ?";
-        try {
 
-            Connection conn = dbConnect.connect();
-            PreparedStatement ps = conn.prepareStatement(query);
+        try (Connection conn = dbConnect.connect();
+             PreparedStatement ps = conn.prepareStatement(query)) {
 
             ps.setInt(1, acc.getIdClient());
             ps.setString(2, acc.getAccountNumber());
@@ -72,25 +68,25 @@ public class accountsDAO {
 
             return ps.executeUpdate() > 0;
 
-        }catch (SQLException e){
+        } catch (SQLException e) {
             System.out.println("FALLO AL ACTUALIZAR CUENTA");
             e.printStackTrace();
             return false;
         }
     }
 
-    public boolean deleteAccount(int id){
+    // DELETE
+    public boolean deleteAccount(int id) {
         String query = "DELETE FROM ACCOUNTS WHERE ID_AC = ?";
-        try {
 
-            Connection conn = dbConnect.connect();
-            PreparedStatement ps = conn.prepareStatement(query);
+        try (Connection conn = dbConnect.connect();
+             PreparedStatement ps = conn.prepareStatement(query)) {
 
             ps.setInt(1, id);
 
             return ps.executeUpdate() > 0;
 
-        }catch (SQLException e){
+        } catch (SQLException e) {
             System.out.println("FALLO AL ELIMINAR CUENTA");
             e.printStackTrace();
             return false;

@@ -1,9 +1,9 @@
 package com.proyecto.dao;
 
 import java.sql.Connection;
-import java.sql.SQLException;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,14 +13,12 @@ import com.proyecto.models.Admin;
 
 public class adminsDAO {
 
-    public boolean insertAdmin (Admin adm){
-
+    // CREATE
+    public boolean insertAdmin(Admin adm) {
         String query = "INSERT INTO ADMINS (ID_ADMIN_CODE, NAME, PASSWORD, PHONE) VALUES (?,?,?,?)";
 
-        try {
-
-            Connection conn = dbConnect.connect();
-            PreparedStatement ps = conn.prepareStatement(query);
+        try (Connection conn = dbConnect.connect();
+             PreparedStatement ps = conn.prepareStatement(query)) {
 
             ps.setInt(1, adm.getIdAdminCode());
             ps.setString(2, adm.getName());
@@ -29,42 +27,40 @@ public class adminsDAO {
 
             return ps.executeUpdate() > 0;
 
-        }catch (SQLException e){
+        } catch (SQLException e) {
             System.out.println("FALLO AL INSERTAR ADMIN");
             e.printStackTrace();
             return false;
         }
     }
 
-    public List<Admin> getAllAdmins(){
+    // READ
+    public List<Admin> getAllAdmins() {
         List<Admin> admins = new ArrayList<>();
         String query = "SELECT * FROM ADMINS";
 
-        try{
+        try (Connection conn = dbConnect.connect();
+             PreparedStatement ps = conn.prepareStatement(query);
+             ResultSet rs = ps.executeQuery()) {
 
-            Connection conn = dbConnect.connect();
-            PreparedStatement ps = conn.prepareStatement(query);
-
-            ResultSet rs = ps.executeQuery();
-
-            while(rs.next()){
+            while (rs.next()) {
                 Admin adm = new Admin(rs.getInt("ID_ADMIN"), rs.getInt("ID_ADMIN_CODE"), rs.getString("NAME"), rs.getString("PASSWORD"), rs.getString("PHONE"));
                 admins.add(adm);
             }
 
-        }catch(SQLException e) {
+        } catch (SQLException e) {
             System.out.println("FALLO LA CARGA DE ADMINS");
             e.printStackTrace();
         }
         return admins;
     }
 
-    public boolean updateAdmin(Admin adm){
+    // UPDATE
+    public boolean updateAdmin(Admin adm) {
         String query = "UPDATE ADMINS SET ID_ADMIN_CODE = ?, NAME = ?, PASSWORD = ?, PHONE = ? WHERE ID_ADMIN = ?";
-        try {
 
-            Connection conn = dbConnect.connect();
-            PreparedStatement ps = conn.prepareStatement(query);
+        try (Connection conn = dbConnect.connect();
+             PreparedStatement ps = conn.prepareStatement(query)) {
 
             ps.setInt(1, adm.getIdAdminCode());
             ps.setString(2, adm.getName());
@@ -74,25 +70,25 @@ public class adminsDAO {
 
             return ps.executeUpdate() > 0;
 
-        }catch (SQLException e){
+        } catch (SQLException e) {
             System.out.println("FALLO AL ACTUALIZAR ADMIN");
             e.printStackTrace();
             return false;
         }
     }
 
-    public boolean deleteAdmin(int id){
+    // DELETE
+    public boolean deleteAdmin(int id) {
         String query = "DELETE FROM ADMINS WHERE ID_ADMIN = ?";
-        try {
 
-            Connection conn = dbConnect.connect();
-            PreparedStatement ps = conn.prepareStatement(query);
+        try (Connection conn = dbConnect.connect();
+             PreparedStatement ps = conn.prepareStatement(query)) {
 
             ps.setInt(1, id);
 
             return ps.executeUpdate() > 0;
 
-        }catch (SQLException e){
+        } catch (SQLException e) {
             System.out.println("FALLO AL ELIMINAR ADMIN");
             e.printStackTrace();
             return false;
