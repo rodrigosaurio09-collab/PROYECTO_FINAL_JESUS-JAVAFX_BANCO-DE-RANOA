@@ -27,17 +27,23 @@ public class App extends Application {
 
         clientsDAO dao = new clientsDAO();
 
-    // 1) Insertar
-    boolean ok = dao.insertClient(new Client("juan", "123456", "4491234567"));
-    System.out.println("Insertado: " + ok);
+    //PRUEBA DE MÉTODOS EN CLIENT (CRUD)
+    //Insertar
+   boolean ok = dao.insertClient(new Client("MARIO", "123456", "4491234567"));
+   System.out.println("Insertado: " + ok);
 
-// 2) Leer
-for (Client c : dao.getAllClients()) {
-    System.out.println(c.getId() + " - " + c.getName());
-}
+   // //Leer (con un "bonito for each")
+   // for (Client c : dao.getAllClients()) {
+   //     System.out.println(c.getId() + " - " + c.getName()); // Imprime el ID y el nombre de cada cliente    
+   // }
+//
+    //Update  
+    //System.out.println("Actualizado: " + dao.updateClient(new Client(3, "juan", "nuevaclave", "4491234567"))); //esto devuelve true si jala buen
+
+
             
             /**
-            /*
+                /*
         
         VBox layout = new VBox();
 
