@@ -13,6 +13,8 @@ import javafx.scene.Parent;
 import javafx.stage.Stage;
 import java.sql.Connection;
 import java.sql.SQLException;
+import com.proyecto.dao.clientsDAO;
+import com.proyecto.models.Client;
 
 import com.proyecto.database.dbConnect;
 
@@ -22,6 +24,17 @@ import com.proyecto.database.dbConnect;
 public class App extends Application {
     @Override
     public void start(Stage stage){
+
+        clientsDAO dao = new clientsDAO();
+
+    // 1) Insertar
+    boolean ok = dao.insertClient(new Client("juan", "123456", "4491234567"));
+    System.out.println("Insertado: " + ok);
+
+// 2) Leer
+for (Client c : dao.getAllClients()) {
+    System.out.println(c.getId() + " - " + c.getName());
+}
             
             /**
             /*
@@ -156,5 +169,7 @@ public class App extends Application {
     public static void main(String[] args) {
         launch();
     }
+
+    
 
 }
