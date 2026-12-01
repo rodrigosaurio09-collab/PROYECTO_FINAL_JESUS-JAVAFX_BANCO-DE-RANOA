@@ -28,11 +28,11 @@ public class App extends Application {
 
 clientsDAO dao = new clientsDAO();
 
+boolean ok = dao.insertClient(new Client("Juan", "123456", "4491234567"));
+System.out.println("Insertado: " + ok);
 /*
 //PRUEBA DE MÉTODOS EN CLIENT (CRUD)
 //Insertar
-boolean ok = dao.insertClient(new Client("MARIO", "123456", "4491234567"));
-System.out.println("Insertado: " + ok);
 
 //Leer (con un "bonito for each")
 for (Client c : dao.getAllClients()) {
@@ -43,7 +43,7 @@ System.out.println(c.getId() + " - " + c.getName()); // Imprime el ID y el nombr
 System.out.println("Actualizado: " + dao.updateClient(new Client(3, "juan", "nuevaclave", "4491234567"))); //esto devuelve true si jala buen
 
 //Delete
-System.out.println("Eliminado: " + new clientsDAO().deleteClient(3));
+System.out.println("Eliminado: " + new clientsDAO().deleteClient(5));
 */
             
             /**
