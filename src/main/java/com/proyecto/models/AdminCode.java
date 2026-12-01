@@ -2,9 +2,9 @@ package com.proyecto.models;
 
 public class AdminCode {
 
-    private int id;
-    private String code;
-    private int used;
+    private final int id;
+    private final String code;
+    private final int used;
 
     //datos que vienen de DB
     public AdminCode(int id, String code, int used){
@@ -14,36 +14,20 @@ public class AdminCode {
         this.used = used;
     }
 
-    //datos que creo yo
-    public AdminCode(String code, int used){
-
-        this.code = code;
-        this.used = used;
-    }
-
-    //getters y setters
-
-    //id
     public int getId(){
         return this.id;
     }
-    public void setId(int id){
-        this.id = id;
-    }
 
-    //code
     public String getCode(){
         return this.code;
     }
-    public void setCode(String code){
-        this.code = code;
-    }
 
-    //used
     public int getUsed(){
         return this.used;
     }
-    public void setUsed(int used){
-        this.used = used;
+
+    @Override
+    public String toString() {
+        return code + (used == 0 ? " (disponible)" : " (utilizado)");
     }
 }

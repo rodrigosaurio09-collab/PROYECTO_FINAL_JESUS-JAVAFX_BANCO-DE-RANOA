@@ -6,25 +6,22 @@ public class Client {
     private String name;
     private String password;
     private String phone;
-    private int active;
 
     //datos que vienen de DB
-    public Client(int id, String name, String password, String phone, int active){
+    public Client(int id, String name, String password, String phone){
 
         this.id = id;
         this.name = name;
         this.password = password;
         this.phone = phone;
-        this.active = active;
     }
 
     //datos que creo yo
-    public Client(String name, String password, String phone, int active){
+    public Client(String name, String password, String phone){
 
         this.name = name;
         this.password = password;
         this.phone = phone;
-        this.active = active;
     }
 
     //getters y setters
@@ -61,11 +58,8 @@ public class Client {
         this.phone = phone;
     }
 
-    //active
-    public int getActive(){
-        return this.active;
-    }
-    public void setActive(int active){
-        this.active = active;
+    @Override
+    public String toString() {
+        return name + " (ID " + id + ")";
     }
 }

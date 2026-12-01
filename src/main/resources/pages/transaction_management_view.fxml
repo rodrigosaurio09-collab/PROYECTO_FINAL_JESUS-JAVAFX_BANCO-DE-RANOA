@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<TabPane xmlns:fx="http://javafx.com/fxml"
+         fx:controller="com.proyecto.controllers.TransactionController">
+    <Tab text="Depósitos" closable="false">
+        <VBox spacing="8">
+            <GridPane hgap="8" vgap="6">
+                <Label text="Cuenta" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="depositAccountSelector" prefWidth="300" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label text="Código de cliente (no usado)" GridPane.rowIndex="1"/>
+                <ComboBox fx:id="depositCodeSelector" prefWidth="300" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <Label text="Monto" GridPane.rowIndex="2"/>
+                <TextField fx:id="depositAmountField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+            </GridPane>
+            <HBox spacing="8">
+                <Button text="Registrar" onAction="#createDeposit"/>
+                <Button text="Actualizar monto" onAction="#updateDeposit"/>
+                <Button text="Eliminar" onAction="#deleteDeposit"/>
+                <Button text="Limpiar" onAction="#clearDepositForm"/>
+            </HBox>
+            <Label text="Al modificar o eliminar, el saldo se ajusta en la misma transacción."/>
+            <TableView fx:id="depositsTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="depositIdColumn" text="ID" prefWidth="55"/>
+                    <TableColumn fx:id="depositAccountColumn" text="ID cuenta" prefWidth="85"/>
+                    <TableColumn fx:id="depositCodeColumn" text="ID código" prefWidth="85"/>
+                    <TableColumn fx:id="depositAmountColumn" text="Monto" prefWidth="120"/>
+                    <TableColumn fx:id="depositDateColumn" text="Fecha" prefWidth="190"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </Tab>
+    <Tab text="Transferencias" closable="false">
+        <VBox spacing="8">
+            <GridPane hgap="8" vgap="6">
+                <Label text="Cuenta origen" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="transferOriginSelector" prefWidth="300" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label text="Cuenta destino" GridPane.rowIndex="1"/>
+                <ComboBox fx:id="transferDestinationSelector" prefWidth="300" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <Label text="Código de cliente (no usado)" GridPane.rowIndex="2"/>
+                <ComboBox fx:id="transferCodeSelector" prefWidth="300" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                <Label text="Monto" GridPane.rowIndex="3"/>
+                <TextField fx:id="transferAmountField" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+            </GridPane>
+            <HBox spacing="8">
+                <Button text="Registrar" onAction="#createTransfer"/>
+                <Button text="Actualizar monto" onAction="#updateTransfer"/>
+                <Button text="Eliminar" onAction="#deleteTransfer"/>
+                <Button text="Limpiar" onAction="#clearTransferForm"/>
+            </HBox>
+            <Label text="Al modificar o eliminar, los saldos se ajustan en la misma transacción."/>
+            <TableView fx:id="transfersTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="transferIdColumn" text="ID" prefWidth="55"/>
+                    <TableColumn fx:id="transferOriginColumn" text="Origen" prefWidth="70"/>
+                    <TableColumn fx:id="transferDestinationColumn" text="Destino" prefWidth="80"/>
+                    <TableColumn fx:id="transferCodeColumn" text="ID código" prefWidth="85"/>
+                    <TableColumn fx:id="transferAmountColumn" text="Monto" prefWidth="100"/>
+                    <TableColumn fx:id="transferDateColumn" text="Fecha" prefWidth="170"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </Tab>
+</TabPane>

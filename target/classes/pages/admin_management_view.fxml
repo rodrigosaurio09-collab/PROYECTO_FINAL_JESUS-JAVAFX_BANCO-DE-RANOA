@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="8" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.proyecto.controllers.AdminController">
+    <Label text="Administradores"/>
+    <GridPane hgap="8" vgap="6">
+        <Label text="Nombre" GridPane.rowIndex="0"/>
+        <TextField fx:id="nameField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="Contraseña" GridPane.rowIndex="1"/>
+        <PasswordField fx:id="passwordField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label text="Teléfono" GridPane.rowIndex="2"/>
+        <TextField fx:id="phoneField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <Label text="Código disponible" GridPane.rowIndex="3"/>
+        <ComboBox fx:id="codeSelector" prefWidth="250" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+    </GridPane>
+    <HBox spacing="8">
+        <Button text="Crear" onAction="#createAdmin"/>
+        <Button text="Actualizar" onAction="#updateAdmin"/>
+        <Button text="Eliminar" onAction="#deleteAdmin"/>
+        <Button text="Limpiar" onAction="#clearAdminForm"/>
+    </HBox>
+    <TableView fx:id="adminsTable" VBox.vgrow="ALWAYS" prefHeight="180">
+        <columns>
+            <TableColumn fx:id="adminIdColumn" text="ID" prefWidth="60"/>
+            <TableColumn fx:id="adminCodeIdColumn" text="ID código" prefWidth="90"/>
+            <TableColumn fx:id="adminNameColumn" text="Nombre" prefWidth="180"/>
+            <TableColumn fx:id="adminPhoneColumn" text="Teléfono" prefWidth="130"/>
+        </columns>
+    </TableView>
+    <Label text="Códigos de administrador (catálogo fijo; no editable)"/>
+    <TableView fx:id="codesTable" prefHeight="120">
+        <columns>
+            <TableColumn fx:id="codeIdColumn" text="ID" prefWidth="60"/>
+            <TableColumn fx:id="codeColumn" text="Código" prefWidth="180"/>
+            <TableColumn fx:id="codeUsedColumn" text="Utilizado (0/1)" prefWidth="120"/>
+        </columns>
+    </TableView>
+</VBox>

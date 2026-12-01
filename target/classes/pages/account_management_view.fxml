@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="8" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.proyecto.controllers.AccountController">
+    <GridPane hgap="8" vgap="6">
+
+        <Label text="Titular" GridPane.rowIndex="0"/>
+        <ComboBox fx:id="clientSelector" prefWidth="280" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Número de cuenta (16 dígitos)" GridPane.rowIndex="1"/>
+
+        <TextField fx:id="numberField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Saldo inicial" GridPane.rowIndex="2"/>
+
+        <TextField fx:id="balanceField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+    </GridPane>
+
+    <HBox spacing="8">
+
+        <Button text="Crear" onAction="#createAccount"/>
+        <Button text="Actualizar" onAction="#updateAccount"/>
+        <Button text="Eliminar" onAction="#deleteAccount"/>
+        <Button text="Limpiar" onAction="#clearForm"/>
+
+    </HBox>
+    
+    <TableView fx:id="accountsTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="idColumn" text="ID" prefWidth="60"/>
+            <TableColumn fx:id="clientIdColumn" text="ID cliente" prefWidth="90"/>
+            <TableColumn fx:id="numberColumn" text="Número de cuenta" prefWidth="220"/>
+            <TableColumn fx:id="balanceColumn" text="Saldo" prefWidth="130"/>
+        </columns>
+    </TableView>
+</VBox>

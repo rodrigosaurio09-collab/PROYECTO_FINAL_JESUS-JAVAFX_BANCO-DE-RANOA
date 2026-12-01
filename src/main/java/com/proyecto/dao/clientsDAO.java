@@ -1,102 +1,59 @@
 package com.proyecto.dao;
 
+import com.proyecto.database.dbConnect;
+import com.proyecto.models.Client;
 import java.sql.Connection;
-import java.sql.SQLException;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.proyecto.database.dbConnect;
-import com.proyecto.models.Client;
-
 public class clientsDAO {
 
-    public boolean insertClient (Client cl){
-
-        String query = "INSERT INTO CLIENTS (NAME, PASSWORD, PHONE, ACTIVE) VALUES (?,?,?,?)";
-
-        try {
-
-            Connection conn = dbConnect.connect();
-            PreparedStatement ps = conn.prepareStatement(query);
-
-            ps.setString(1, cl.getName());
-            ps.setString(2, cl.getPassword());
-            ps.setString(3, cl.getPhone());
-            ps.setInt(4, cl.getActive());
-
-            return ps.executeUpdate() > 0;
-
-        }catch (SQLException e){
-            System.out.println("FALLO AL INSERTAR CLIENTE");
-            e.printStackTrace();
-            return false;
+    public boolean insertClient(Client client) throws SQLException {
+        String query = "INSERT INTO CLIENTS (NAME, PASSWORD, PHONE) VALUES (?, ?, ?)";
+        try (Connection connection = dbConnect.connect();
+             PreparedStatement statement = connection.prepareStatement(query)) {
+            statement.setString(1, client.getName());
+            statement.setString(2, client.getPassword());
+            statement.setString(3, client.getPhone());
+            return statement.executeUpdate() == 1;
         }
     }
 
-    public List<Client> getAllClients(){
+    public List<Client> getAllClients() throws SQLException {
         List<Client> clients = new ArrayList<>();
-        String query = "SELECT * FROM CLIENTS";
-
-        try{
-
-            Connection conn = dbConnect.connect();
-            PreparedStatement ps = conn.prepareStatement(query);
-
-            ResultSet rs = ps.executeQuery();
-
-            while(rs.next()){
-                Client cl = new Client(rs.getInt("ID_CLIENT"), rs.getString("NAME"), rs.getString("PASSWORD"), rs.getString("PHONE"), rs.getInt("ACTIVE"));
-                clients.add(cl);
+        String query = "SELECT ID_CLIENT, NAME, PASSWORD, PHONE FROM CLIENTS ORDER BY ID_CLIENT";
+        try (Connection connection = dbConnect.connect();
+             PreparedStatement statement = connection.prepareStatement(query);
+             ResultSet results = statement.executeQuery()) {
+            while (results.next()) {
+                clients.add(new Client(results.getInt("ID_CLIENT"), results.getString("NAME"),
+                        results.getString("PASSWORD"), results.getString("PHONE")));
             }
-
-        }catch(SQLException e) {
-            System.out.println("FALLO LA CARGA DE CLIENTES");
-            e.printStackTrace();
         }
         return clients;
     }
 
-    public boolean updateClient(Client cl){
-        String query = "UPDATE CLIENTS SET NAME = ?, PASSWORD = ?, PHONE = ?, ACTIVE = ? WHERE ID_CLIENT = ?";
-        try {
-
-            Connection conn = dbConnect.connect();
-            PreparedStatement ps = conn.prepareStatement(query);
-
-            ps.setString(1, cl.getName());
-            ps.setString(2, cl.getPassword());
-            ps.setString(3, cl.getPhone());
-            ps.setInt(4, cl.getActive());
-            ps.setInt(5, cl.getId());
-
-            return ps.executeUpdate() > 0;
-
-        }catch (SQLException e){
-            System.out.println("FALLO AL ACTUALIZAR CLIENTE");
-            e.printStackTrace();
-            return false;
+    public boolean updateClient(Client client) throws SQLException {
+        String query = "UPDATE CLIENTS SET NAME = ?, PASSWORD = ?, PHONE = ? WHERE ID_CLIENT = ?";
+        try (Connection connection = dbConnect.connect();
+             PreparedStatement statement = connection.prepareStatement(query)) {
+            statement.setString(1, client.getName());
+            statement.setString(2, client.getPassword());
+            statement.setString(3, client.getPhone());
+            statement.setInt(4, client.getId());
+            return statement.executeUpdate() == 1;
         }
     }
 
-    public boolean deleteClient(int id){
+    public boolean deleteClient(int id) throws SQLException {
         String query = "DELETE FROM CLIENTS WHERE ID_CLIENT = ?";
-        try {
-
-            Connection conn = dbConnect.connect();
-            PreparedStatement ps = conn.prepareStatement(query);
-
-            ps.setInt(1, id);
-
-            return ps.executeUpdate() > 0;
-
-        }catch (SQLException e){
-            System.out.println("FALLO AL ELIMINAR CLIENTE");
-            e.printStackTrace();
-            return false;
+        try (Connection connection = dbConnect.connect();
+             PreparedStatement statement = connection.prepareStatement(query)) {
+            statement.setInt(1, id);
+            return statement.executeUpdate() == 1;
         }
     }
-
 }

@@ -1,100 +1,59 @@
 package com.proyecto.dao;
 
+import com.proyecto.database.dbConnect;
+import com.proyecto.models.ClientCode;
 import java.sql.Connection;
-import java.sql.SQLException;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.proyecto.database.dbConnect;
-import com.proyecto.models.ClientCode;
-
 public class clients_codesDAO {
 
-    public boolean insertClientCode (ClientCode cc){
-
-        String query = "INSERT INTO CLIENTS_CODES (ID_CLIENT, CODE, USED) VALUES (?,?,?)";
-
-        try {
-
-            Connection conn = dbConnect.connect();
-            PreparedStatement ps = conn.prepareStatement(query);
-
-            ps.setInt(1, cc.getIdClient());
-            ps.setString(2, cc.getCode());
-            ps.setInt(3, cc.getUsed());
-
-            return ps.executeUpdate() > 0;
-
-        }catch (SQLException e){
-            System.out.println("FALLO AL INSERTAR CODIGO DE CLIENTE");
-            e.printStackTrace();
-            return false;
+    public boolean insertClientCode(ClientCode code) throws SQLException {
+        String query = "INSERT INTO CLIENTS_CODES (ID_CLIENT, CODE, USED) VALUES (?, ?, ?)";
+        try (Connection connection = dbConnect.connect();
+             PreparedStatement statement = connection.prepareStatement(query)) {
+            statement.setInt(1, code.getIdClient());
+            statement.setString(2, code.getCode());
+            statement.setInt(3, code.getUsed());
+            return statement.executeUpdate() == 1;
         }
     }
 
-    public List<ClientCode> getAllClientCodes(){
+    public List<ClientCode> getAllClientCodes() throws SQLException {
         List<ClientCode> codes = new ArrayList<>();
-        String query = "SELECT * FROM CLIENTS_CODES";
-
-        try{
-
-            Connection conn = dbConnect.connect();
-            PreparedStatement ps = conn.prepareStatement(query);
-
-            ResultSet rs = ps.executeQuery();
-
-            while(rs.next()){
-                ClientCode cc = new ClientCode(rs.getInt("ID_CLIENT_CODE"), rs.getInt("ID_CLIENT"), rs.getString("CODE"), rs.getInt("USED"));
-                codes.add(cc);
+        String query = "SELECT ID_CLIENT_CODE, ID_CLIENT, CODE, USED FROM CLIENTS_CODES ORDER BY ID_CLIENT_CODE";
+        try (Connection connection = dbConnect.connect();
+             PreparedStatement statement = connection.prepareStatement(query);
+             ResultSet results = statement.executeQuery()) {
+            while (results.next()) {
+                codes.add(new ClientCode(results.getInt("ID_CLIENT_CODE"), results.getInt("ID_CLIENT"),
+                        results.getString("CODE"), results.getInt("USED")));
             }
-
-        }catch(SQLException e) {
-            System.out.println("FALLO LA CARGA DE CODIGOS DE CLIENTES");
-            e.printStackTrace();
         }
         return codes;
     }
 
-    public boolean updateClientCode(ClientCode cc){
-        String query = "UPDATE CLIENTS_CODES SET ID_CLIENT = ?, CODE = ?, USED = ? WHERE ID_CLIENT_CODE = ?";
-        try {
-
-            Connection conn = dbConnect.connect();
-            PreparedStatement ps = conn.prepareStatement(query);
-
-            ps.setInt(1, cc.getIdClient());
-            ps.setString(2, cc.getCode());
-            ps.setInt(3, cc.getUsed());
-            ps.setInt(4, cc.getId());
-
-            return ps.executeUpdate() > 0;
-
-        }catch (SQLException e){
-            System.out.println("FALLO AL ACTUALIZAR CODIGO DE CLIENTE");
-            e.printStackTrace();
-            return false;
+    public boolean updateClientCode(ClientCode code) throws SQLException {
+        String query = "UPDATE CLIENTS_CODES SET ID_CLIENT = ?, CODE = ? "
+                + "WHERE ID_CLIENT_CODE = ? AND USED = 0";
+        try (Connection connection = dbConnect.connect();
+             PreparedStatement statement = connection.prepareStatement(query)) {
+            statement.setInt(1, code.getIdClient());
+            statement.setString(2, code.getCode());
+            statement.setInt(3, code.getId());
+            return statement.executeUpdate() == 1;
         }
     }
 
-    public boolean deleteClientCode(int id){
-        String query = "DELETE FROM CLIENTS_CODES WHERE ID_CLIENT_CODE = ?";
-        try {
-
-            Connection conn = dbConnect.connect();
-            PreparedStatement ps = conn.prepareStatement(query);
-
-            ps.setInt(1, id);
-
-            return ps.executeUpdate() > 0;
-
-        }catch (SQLException e){
-            System.out.println("FALLO AL ELIMINAR CODIGO DE CLIENTE");
-            e.printStackTrace();
-            return false;
+    public boolean deleteClientCode(int id) throws SQLException {
+        String query = "DELETE FROM CLIENTS_CODES WHERE ID_CLIENT_CODE = ? AND USED = 0";
+        try (Connection connection = dbConnect.connect();
+             PreparedStatement statement = connection.prepareStatement(query)) {
+            statement.setInt(1, id);
+            return statement.executeUpdate() == 1;
         }
     }
-
 }

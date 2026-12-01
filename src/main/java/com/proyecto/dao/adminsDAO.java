@@ -1,102 +1,73 @@
 package com.proyecto.dao;
 
+import com.proyecto.database.dbConnect;
+import com.proyecto.models.Admin;
 import java.sql.Connection;
-import java.sql.SQLException;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.proyecto.database.dbConnect;
-import com.proyecto.models.Admin;
-
 public class adminsDAO {
 
-    public boolean insertAdmin (Admin adm){
-
-        String query = "INSERT INTO ADMINS (ID_ADMIN_CODE, NAME, PASSWORD, PHONE) VALUES (?,?,?,?)";
-
-        try {
-
-            Connection conn = dbConnect.connect();
-            PreparedStatement ps = conn.prepareStatement(query);
-
-            ps.setInt(1, adm.getIdAdminCode());
-            ps.setString(2, adm.getName());
-            ps.setString(3, adm.getPassword());
-            ps.setString(4, adm.getPhone());
-
-            return ps.executeUpdate() > 0;
-
-        }catch (SQLException e){
-            System.out.println("FALLO AL INSERTAR ADMIN");
-            e.printStackTrace();
-            return false;
+    public boolean insertAdmin(Admin admin) throws SQLException {
+        String consumeCode = "UPDATE ADMINS_CODES SET USED = 1 WHERE ID_ADMIN_CODE = ? AND USED = 0";
+        String insertAdmin = "INSERT INTO ADMINS (ID_ADMIN_CODE, NAME, PASSWORD, PHONE) VALUES (?, ?, ?, ?)";
+        try (Connection connection = dbConnect.connect()) {
+            connection.setAutoCommit(false);
+            try (PreparedStatement consume = connection.prepareStatement(consumeCode);
+                 PreparedStatement insert = connection.prepareStatement(insertAdmin)) {
+                consume.setInt(1, admin.getIdAdminCode());
+                if (consume.executeUpdate() != 1) {
+                    throw new SQLException("El código seleccionado ya fue utilizado o no existe.");
+                }
+                insert.setInt(1, admin.getIdAdminCode());
+                insert.setString(2, admin.getName());
+                insert.setString(3, admin.getPassword());
+                insert.setString(4, admin.getPhone());
+                boolean inserted = insert.executeUpdate() == 1;
+                connection.commit();
+                return inserted;
+            } catch (SQLException e) {
+                connection.rollback();
+                throw e;
+            }
         }
     }
 
-    public List<Admin> getAllAdmins(){
+    public List<Admin> getAllAdmins() throws SQLException {
         List<Admin> admins = new ArrayList<>();
-        String query = "SELECT * FROM ADMINS";
-
-        try{
-
-            Connection conn = dbConnect.connect();
-            PreparedStatement ps = conn.prepareStatement(query);
-
-            ResultSet rs = ps.executeQuery();
-
-            while(rs.next()){
-                Admin adm = new Admin(rs.getInt("ID_ADMIN"), rs.getInt("ID_ADMIN_CODE"), rs.getString("NAME"), rs.getString("PASSWORD"), rs.getString("PHONE"));
-                admins.add(adm);
+        String query = "SELECT ID_ADMIN, ID_ADMIN_CODE, NAME, PASSWORD, PHONE FROM ADMINS ORDER BY ID_ADMIN";
+        try (Connection connection = dbConnect.connect();
+             PreparedStatement statement = connection.prepareStatement(query);
+             ResultSet results = statement.executeQuery()) {
+            while (results.next()) {
+                admins.add(new Admin(results.getInt("ID_ADMIN"), results.getInt("ID_ADMIN_CODE"),
+                        results.getString("NAME"), results.getString("PASSWORD"), results.getString("PHONE")));
             }
-
-        }catch(SQLException e) {
-            System.out.println("FALLO LA CARGA DE ADMINS");
-            e.printStackTrace();
         }
         return admins;
     }
 
-    public boolean updateAdmin(Admin adm){
-        String query = "UPDATE ADMINS SET ID_ADMIN_CODE = ?, NAME = ?, PASSWORD = ?, PHONE = ? WHERE ID_ADMIN = ?";
-        try {
-
-            Connection conn = dbConnect.connect();
-            PreparedStatement ps = conn.prepareStatement(query);
-
-            ps.setInt(1, adm.getIdAdminCode());
-            ps.setString(2, adm.getName());
-            ps.setString(3, adm.getPassword());
-            ps.setString(4, adm.getPhone());
-            ps.setInt(5, adm.getId());
-
-            return ps.executeUpdate() > 0;
-
-        }catch (SQLException e){
-            System.out.println("FALLO AL ACTUALIZAR ADMIN");
-            e.printStackTrace();
-            return false;
+    public boolean updateAdmin(Admin admin) throws SQLException {
+        String query = "UPDATE ADMINS SET NAME = ?, PASSWORD = ?, PHONE = ? WHERE ID_ADMIN = ?";
+        try (Connection connection = dbConnect.connect();
+             PreparedStatement statement = connection.prepareStatement(query)) {
+            statement.setString(1, admin.getName());
+            statement.setString(2, admin.getPassword());
+            statement.setString(3, admin.getPhone());
+            statement.setInt(4, admin.getId());
+            return statement.executeUpdate() == 1;
         }
     }
 
-    public boolean deleteAdmin(int id){
+    public boolean deleteAdmin(int id) throws SQLException {
         String query = "DELETE FROM ADMINS WHERE ID_ADMIN = ?";
-        try {
-
-            Connection conn = dbConnect.connect();
-            PreparedStatement ps = conn.prepareStatement(query);
-
-            ps.setInt(1, id);
-
-            return ps.executeUpdate() > 0;
-
-        }catch (SQLException e){
-            System.out.println("FALLO AL ELIMINAR ADMIN");
-            e.printStackTrace();
-            return false;
+        try (Connection connection = dbConnect.connect();
+             PreparedStatement statement = connection.prepareStatement(query)) {
+            statement.setInt(1, id);
+            return statement.executeUpdate() == 1;
         }
     }
-
 }

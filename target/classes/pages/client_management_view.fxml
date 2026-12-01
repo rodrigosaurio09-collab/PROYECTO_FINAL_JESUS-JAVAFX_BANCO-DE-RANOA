@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<TabPane xmlns:fx="http://javafx.com/fxml"
+         fx:controller="com.proyecto.controllers.ClientController">
+    <Tab text="Clientes" closable="false">
+        <VBox spacing="8">
+            <GridPane hgap="8" vgap="6">
+                <Label text="Nombre" GridPane.rowIndex="0"/>
+                <TextField fx:id="clientNameField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label text="Contraseña" GridPane.rowIndex="1"/>
+                <PasswordField fx:id="clientPasswordField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <Label text="Teléfono" GridPane.rowIndex="2"/>
+                <TextField fx:id="clientPhoneField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+            </GridPane>
+            <HBox spacing="8">
+                <Button text="Crear" onAction="#createClient"/>
+                <Button text="Actualizar" onAction="#updateClient"/>
+                <Button text="Eliminar" onAction="#deleteClient"/>
+                <Button text="Limpiar" onAction="#clearClientForm"/>
+            </HBox>
+            <TableView fx:id="clientsTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="clientIdColumn" text="ID" prefWidth="60"/>
+                    <TableColumn fx:id="clientNameColumn" text="Nombre" prefWidth="220"/>
+                    <TableColumn fx:id="clientPhoneColumn" text="Teléfono" prefWidth="140"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </Tab>
+    <Tab text="Códigos de cliente" closable="false">
+        <VBox spacing="8">
+            <GridPane hgap="8" vgap="6">
+                <Label text="Cliente" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="codeClientSelector" prefWidth="280" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label text="Código" GridPane.rowIndex="1"/>
+                <TextField fx:id="codeValueField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            </GridPane>
+            <HBox spacing="8">
+                <Button text="Crear" onAction="#createClientCode"/>
+                <Button text="Actualizar" onAction="#updateClientCode"/>
+                <Button text="Eliminar" onAction="#deleteClientCode"/>
+                <Button text="Limpiar" onAction="#clearCodeForm"/>
+            </HBox>
+            <TableView fx:id="codesTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="codeIdColumn" text="ID" prefWidth="60"/>
+                    <TableColumn fx:id="codeClientIdColumn" text="ID cliente" prefWidth="100"/>
+                    <TableColumn fx:id="codeValueColumn" text="Código" prefWidth="180"/>
+                    <TableColumn fx:id="codeUsedColumn" text="Utilizado (0/1)" prefWidth="120"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </Tab>
+</TabPane>

@@ -57,4 +57,9 @@ public class ClientCode {
     public void setUsed(int used){
         this.used = used;
     }
+
+    @Override
+    public String toString() {
+        return code + " (ID " + id + (used == 0 ? ", disponible)" : ", utilizado)");
+    }
 }

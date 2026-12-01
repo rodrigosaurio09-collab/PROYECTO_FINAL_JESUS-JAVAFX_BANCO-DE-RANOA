@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<TabPane xmlns:fx="http://javafx.com/fxml">
+    <Tab text="Administradores" closable="false">
+        <fx:include source="admin_management_view.fxml"/>
+    </Tab>
+    <Tab text="Clientes" closable="false">
+        <fx:include source="client_management_view.fxml"/>
+    </Tab>
+    <Tab text="Cuentas" closable="false">
+        <fx:include source="account_management_view.fxml"/>
+    </Tab>
+    <Tab text="Operaciones" closable="false">
+        <fx:include source="transaction_management_view.fxml"/>
+    </Tab>
+</TabPane>

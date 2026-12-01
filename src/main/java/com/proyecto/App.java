@@ -136,7 +136,7 @@ public class App extends Application {
         layout.setSpacing(10);  
         
         */
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/pages/products_view.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/pages/banking_view.fxml"));
         Parent root;
         try {
             root = loader.load();
