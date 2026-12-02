@@ -97,4 +97,31 @@ public class clientsDAO {
             return false;
         }
     }
+
+    // LOGIN: busca un cliente por nombre (devuelve null si no existe)
+    public Client getClientByName(String name) {
+        String query = "SELECT * FROM CLIENTS WHERE NAME = ?";
+
+        try (Connection conn = dbConnect.connect();
+        PreparedStatement ps = conn.prepareStatement(query)) {
+
+        ps.setString(1, name);
+
+        try (ResultSet rs = ps.executeQuery()) {
+            if (rs.next()) {
+                return new Client(
+                    rs.getInt("ID_CLIENT"),
+                    rs.getString("NAME"),
+                    rs.getString("PASSWORD"),
+                    rs.getString("PHONE")
+                );
+            }
+        }
+
+        } catch (SQLException e) {
+        System.out.println("Fallo al buscar cliente");
+        e.printStackTrace();
+        }
+        return null;
+}
 }
