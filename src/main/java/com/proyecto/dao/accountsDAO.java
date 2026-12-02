@@ -13,7 +13,7 @@ import com.proyecto.models.Account;
 
 public class accountsDAO {
 
-    // CREATE
+    //CREATE
     public boolean insertAccount(Account acc) {
         String query = "INSERT INTO ACCOUNTS (ID_CLIENT, ACCOUNT_NUMBER, BALANCE) VALUES (?,?,?)";
 
@@ -33,7 +33,7 @@ public class accountsDAO {
         }
     }
 
-    // READ
+//READ
     public List<Account> getAllAccounts() {
         List<Account> accounts = new ArrayList<>();
         String query = "SELECT * FROM ACCOUNTS";
@@ -54,7 +54,7 @@ public class accountsDAO {
         return accounts;
     }
 
-    // UPDATE
+    //UPDATE
     public boolean updateAccount(Account acc) {
         String query = "UPDATE ACCOUNTS SET ID_CLIENT = ?, ACCOUNT_NUMBER = ?, BALANCE = ? WHERE ID_AC = ?";
 
@@ -75,7 +75,7 @@ public class accountsDAO {
         }
     }
 
-    // DELETE
+    //DELETE
     public boolean deleteAccount(int id) {
         String query = "DELETE FROM ACCOUNTS WHERE ID_AC = ?";
 

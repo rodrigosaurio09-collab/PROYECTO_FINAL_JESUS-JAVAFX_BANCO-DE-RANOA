@@ -13,8 +13,8 @@ import com.proyecto.models.AdminCode;
 
 public class admins_codesDAO {
 
-    // CREATE
-    public boolean insertAdminCode(AdminCode ac) {
+    // CREATE (PRIVATE)
+    private boolean insertAdminCode(AdminCode ac) {
         String query = "INSERT INTO ADMINS_CODES (CODE, USED) VALUES (?,?)";
 
         try (Connection conn = dbConnect.connect();
@@ -32,8 +32,8 @@ public class admins_codesDAO {
         }
     }
 
-    // READ
-    public List<AdminCode> getAllAdminCodes() {
+    // READ (PRIVATE)
+    private List<AdminCode> getAllAdminCodes() {
         List<AdminCode> codes = new ArrayList<>();
         String query = "SELECT * FROM ADMINS_CODES";
 
@@ -53,8 +53,8 @@ public class admins_codesDAO {
         return codes;
     }
 
-    // UPDATE
-    public boolean updateAdminCode(AdminCode ac) {
+    // UPDATE (PRIVATE)
+    private boolean updateAdminCode(AdminCode ac) {
         String query = "UPDATE ADMINS_CODES SET CODE = ?, USED = ? WHERE ID_ADMIN_CODE = ?";
 
         try (Connection conn = dbConnect.connect();
@@ -73,8 +73,8 @@ public class admins_codesDAO {
         }
     }
 
-    // DELETE
-    public boolean deleteAdminCode(int id) {
+    // DELETE (PRIVATE)
+    private boolean deleteAdminCode(int id) {
         String query = "DELETE FROM ADMINS_CODES WHERE ID_ADMIN_CODE = ?";
 
         try (Connection conn = dbConnect.connect();
@@ -91,4 +91,28 @@ public class admins_codesDAO {
         }
     }
 
+
+    // VALIDATE (esta madre devuelve true si el codigo existe y no ha sido usado, false si no existe o ya fue usado)
+     public boolean validateAdminCode(String input) {
+        if (input == null || input.isBlank()) {
+            return false;
+        }
+ 
+        String query = "SELECT 1 FROM ADMINS_CODES WHERE CODE = ? AND USED = 0";
+ 
+        try (Connection conn = dbConnect.connect();
+             PreparedStatement ps = conn.prepareStatement(query)) {
+ 
+            ps.setString(1, input.trim());
+ 
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();  
+            }
+ 
+        } catch (SQLException e) {
+            System.out.println("FALLO AL VALIDAR CODIGO DE ADMIN");
+            e.printStackTrace();
+            return false;
+        }
+    }
 }

@@ -27,12 +27,12 @@ public class App extends Application {
 
 
 clientsDAO dao = new clientsDAO();
-
-boolean ok = dao.insertClient(new Client("Juan", "123456", "4491234567"));
-System.out.println("Insertado: " + ok);
 /*
 //PRUEBA DE MÉTODOS EN CLIENT (CRUD)
+
 //Insertar
+boolean insrtClnt = dao.insertClient(new Client("Juan", "123456", "4491234567"));
+System.out.println("Insertado: " + insrtClnt); //esto devuelve true si jala bien
 
 //Leer (con un "bonito for each")
 for (Client c : dao.getAllClients()) {
