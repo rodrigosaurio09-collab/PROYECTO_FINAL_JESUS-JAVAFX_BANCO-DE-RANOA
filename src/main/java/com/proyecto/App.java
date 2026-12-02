@@ -159,7 +159,7 @@ System.out.println("Eliminado: " + new clientsDAO().deleteClient(5));
         layout.setSpacing(10);  
         
         */
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/pages/products_view.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/pages/Login.fxml"));
         Parent root;
         try {
             root = loader.load();

@@ -2,13 +2,18 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox
-spacing="10.0" alignment="CENTER"
->
+<VBox xmlns="http://javafx.com/javafx"
+
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.proyecto.controllers.LoginController"
+      spacing="10.0" alignment="CENTER">
+
     <Label text="Ingresa tu usuario" />
-    <TextField></TextField>
+    <TextField fx:id="usernameField" maxWidth="267" />
 
     <Label text="Ingresa tu contraseña" />
-    <TextField></TextField>
-    <Button text="Iniciar sesión"></Button>
+    <PasswordField fx:id="passwordField" maxWidth="267" />
+
+    <Label fx:id="errorLabel" styleClass="error-label" />
+    <Button text="Iniciar sesión" onAction="#handleLogin" defaultButton="true" />
 </VBox>

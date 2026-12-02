@@ -1,12 +1,15 @@
 .root{
 
     -fx-background-color: #e1e1e1;
+    background-color: #e1e1e1;
     -fx-font-family: comic sans ms;
-
+    font-family: comic sans ms;
 }
 
 .label{
     -fx-font-size: 20px;
+    font-size: 20px;
+
     -fx-text-fill: #333333;
 
 
@@ -15,12 +18,26 @@
 
 .button{
     -fx-background-color: #952aa3;
+    background-color: #952aa3;
+
     -fx-text-fill: white;
+
     -fx-font-size: 20px;
+    font-size: 20px;
+
     -fx-border-radius: 5px;
+    border-radius: 5px;
     -fx-cursor: hand;
+    cursor: hand;
 }
 
-button.hover{
+.button:hover{
     -fx-background-color: #701d7b;
+    background-color: #701d7b;
+}
+
+.error-label {
+    -fx-text-fill: #c0392b;
+    -fx-font-size: 14px;
+    font-size: 14px;
 }

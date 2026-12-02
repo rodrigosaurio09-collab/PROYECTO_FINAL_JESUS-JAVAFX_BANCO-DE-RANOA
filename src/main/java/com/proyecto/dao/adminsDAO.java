@@ -95,4 +95,32 @@ public class adminsDAO {
         }
     }
 
+    // LOGIN: busca un admin por nombre (devuelve null si no existe)
+    public Admin getAdminByName(String name) {
+        String query = "SELECT * FROM ADMINS WHERE NAME = ?";
+
+        try (Connection conn = dbConnect.connect();
+        PreparedStatement ps = conn.prepareStatement(query)) {
+
+            ps.setString(1, name);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return new Admin(
+                        rs.getInt("ID_ADMIN"),
+                        rs.getInt("ID_ADMIN_CODE"),
+                        rs.getString("NAME"),
+                        rs.getString("PASSWORD"),
+                        rs.getString("PHONE")
+                    );
+              }
+          }
+
+        } catch (SQLException e) {
+        System.out.println("Fallo al buscar admin");
+        e.printStackTrace();
+        
+         }
+    return null;
+}
 }
