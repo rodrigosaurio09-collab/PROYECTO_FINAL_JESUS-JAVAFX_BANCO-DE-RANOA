@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.proyecto.controllers.AdminController"
+      spacing="15.0" alignment="CENTER">
+
+    <padding>
+        <Insets top="60" right="60" bottom="60" left="60" />
+    </padding>
+
+    <ImageView fitWidth="350.0" preserveRatio="true">
+        <image>
+            <Image url="@../images/OrstedCorp.png" />
+        </image>
+    </ImageView>
+
+    <Label fx:id="welcomeLabel" text="Panel de Administrador" styleClass="title-label" />
+
+    <Label text="Clientes registrados:" />
+    <ListView fx:id="clientsListView" prefHeight="220.0" minHeight="160.0" maxWidth="420.0" VBox.vgrow="ALWAYS" />
+
+    <Button text="Eliminar seleccionado" onAction="#handleDeleteClient" />
+
+    <Label text="Consultar saldo por número de cuenta:" />
+    <HBox spacing="10.0" alignment="CENTER">
+        <TextField fx:id="accountNumberField" promptText="Número de cuenta" prefWidth="220.0" />
+        <Button text="Ver saldo" onAction="#handleCheckBalance" />
+    </HBox>
+
+    <Label fx:id="messageLabel" />
+
+    <Button text="Cerrar sesión" onAction="#handleLogout" />
+
+</VBox>
