@@ -63,16 +63,56 @@ Y NO PIENSO CONTRADECIRLO >:v
     font-size: 12px;
     -fx-text-fill: #cccccc;
 }
-
 .movement-table {
     -fx-background-color: #2c2c2c;
     background-color: #2c2c2c;
 
-    -fx-text-fill: #f6f6f6;
-    -fx-font-size: 14px;
-    font-size: 14px;
-
     -fx-border-color: #444444;
     border-color: #444444;
 
+    -fx-font-size: 14px;
+    font-size: 14px;
+}
+
+.movement-table .table-row-cell {
+    -fx-background-color: #2c2c2c;
+    background-color: #2c2c2c;
+}
+
+.movement-table .table-row-cell:odd {
+    -fx-background-color: #333333;
+    background-color: #333333;
+}
+
+.movement-table .table-row-cell:selected {
+    -fx-background-color: #701d7b;
+    background-color: #701d7b;
+}
+
+.movement-table .table-cell {
+    -fx-text-fill: #f6f6f6;
+}
+
+.movement-table .column-header-background,
+.movement-table .column-header,
+.movement-table .filler {
+    -fx-background-color: #1f1f1f;
+    background-color: #1f1f1f;
+}
+
+.movement-table .column-header {
+    -fx-border-color: #444444;
+    border-color: #444444;
+}
+
+.movement-table .column-header .label {
+    -fx-text-fill: #f6f6f6;
+    -fx-font-size: 14px;
+    font-size: 14px;
+}
+
+.movement-table .placeholder .label {
+    -fx-text-fill: #aaaaaa;
+    -fx-font-size: 14px;
+    font-size: 14px;
 }

@@ -16,15 +16,14 @@
     <Label fx:id="accountNumberLabel" />
     <Label fx:id="balanceLabel" styleClass="balance-label" />
 
-    <TableView fx:id="movementsTable" prefHeight="280.0" prefWidth="600.0">
+
+    <TableView fx:id="movementsTable" styleClass="movement-table" prefHeight="280.0" prefWidth="600.0">
         <columns>
             <TableColumn fx:id="dateColumn"   text="Fecha"   prefWidth="140.0" />
             <TableColumn fx:id="typeColumn"   text="Tipo"    prefWidth="170.0" />
             <TableColumn fx:id="detailColumn" text="Detalle" prefWidth="180.0" />
             <TableColumn fx:id="amountColumn" text="Monto"   prefWidth="100.0" />
         </columns>
-
-        styleClass="movements-table"
     </TableView>
 
     <Button text="Cerrar sesión" onAction="#handleLogout" />
