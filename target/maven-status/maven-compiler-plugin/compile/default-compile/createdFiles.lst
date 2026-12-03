@@ -4,12 +4,14 @@ com/proyecto/dao/depositsDAO.class
 com/proyecto/dao/productDAO.class
 com/proyecto/controllers/ProductController.class
 com/proyecto/models/Account.class
+com/proyecto/controllers/ClientController.class
 com/proyecto/dao/clientsDAO.class
 com/proyecto/dao/clients_codesDAO.class
 module-info.class
 com/proyecto/database/dbConnect.class
 com/proyecto/controllers/MainController.class
 com/proyecto/dao/accountsDAO.class
+com/proyecto/controllers/LoginController.class
 com/proyecto/models/Deposit.class
 com/proyecto/dao/admins_codesDAO.class
 com/proyecto/models/Client.class
@@ -18,5 +20,7 @@ com/proyecto/models/Transfer.class
 com/proyecto/SystemInfo.class
 com/proyecto/models/ClientCode.class
 com/proyecto/dao/adminsDAO.class
+com/proyecto/dao/movementsDAO.class
 com/proyecto/App.class
 com/proyecto/models/Admin.class
+com/proyecto/models/Movement.class
