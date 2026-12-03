@@ -5,6 +5,7 @@
 /home/endersoldier0920/Documents/Clases_JAVA/banco_de_ranoa/src/main/java/com/proyecto/models/AdminCode.java
 /home/endersoldier0920/Documents/Clases_JAVA/banco_de_ranoa/src/main/java/com/proyecto/models/Client.java
 /home/endersoldier0920/Documents/Clases_JAVA/banco_de_ranoa/src/main/java/com/proyecto/dao/accountsDAO.java
+/home/endersoldier0920/Documents/Clases_JAVA/banco_de_ranoa/src/main/java/com/proyecto/controllers/RegisterController.java
 /home/endersoldier0920/Documents/Clases_JAVA/banco_de_ranoa/src/main/java/com/proyecto/controllers/ProductController.java
 /home/endersoldier0920/Documents/Clases_JAVA/banco_de_ranoa/src/main/java/com/proyecto/models/ClientCode.java
 /home/endersoldier0920/Documents/Clases_JAVA/banco_de_ranoa/src/main/java/com/proyecto/dao/admins_codesDAO.java
@@ -21,6 +22,7 @@
 /home/endersoldier0920/Documents/Clases_JAVA/banco_de_ranoa/src/main/java/com/proyecto/dao/clientsDAO.java
 /home/endersoldier0920/Documents/Clases_JAVA/banco_de_ranoa/src/main/java/com/proyecto/models/Account.java
 /home/endersoldier0920/Documents/Clases_JAVA/banco_de_ranoa/src/main/java/com/proyecto/dao/transfersDAO.java
+/home/endersoldier0920/Documents/Clases_JAVA/banco_de_ranoa/src/main/java/com/proyecto/SceneUtil.java
 /home/endersoldier0920/Documents/Clases_JAVA/banco_de_ranoa/src/main/java/com/proyecto/dao/productDAO.java
 /home/endersoldier0920/Documents/Clases_JAVA/banco_de_ranoa/src/main/java/com/proyecto/dao/clients_codesDAO.java
 /home/endersoldier0920/Documents/Clases_JAVA/banco_de_ranoa/src/main/java/com/proyecto/dao/adminsDAO.java

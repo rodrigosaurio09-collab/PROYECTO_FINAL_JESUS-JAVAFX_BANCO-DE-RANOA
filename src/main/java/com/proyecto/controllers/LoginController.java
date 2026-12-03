@@ -4,6 +4,7 @@ import com.proyecto.dao.adminsDAO;
 import com.proyecto.dao.clientsDAO;
 import com.proyecto.models.Admin;
 import com.proyecto.models.Client;
+import com.proyecto.SceneUtil;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -72,9 +73,13 @@ public class LoginController {
             } catch (IOException e) {
 
                 e.printStackTrace();
-                
+
             errorLabel.setText("No se pudo abrir la pantalla del cliente");
     }
 }
 
+    @FXML
+    private void goToRegister() {
+        SceneUtil.switchTo(usernameField, "/pages/Register.fxml", 450, 760);
+}
 }

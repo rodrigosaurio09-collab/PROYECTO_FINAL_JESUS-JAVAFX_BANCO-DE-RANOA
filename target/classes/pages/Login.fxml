@@ -21,4 +21,6 @@
 
     <Label text="intenta: pepe / 123456" styleClass="hint-label" />
     <Label text="intenta: admin1 / 123456" styleClass="hint-label" />
+
+    <Button text="Crear cuenta" onAction="#goToRegister" />
 </VBox>

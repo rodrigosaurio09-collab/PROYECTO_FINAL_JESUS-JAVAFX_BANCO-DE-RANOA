@@ -93,26 +93,52 @@ public class admins_codesDAO {
 
 
     // VALIDATE (esta madre devuelve true si el codigo existe y no ha sido usado, false si no existe o ya fue usado)
-     public boolean validateAdminCode(String input) {
+
+    // Devuelve el ID del código (o -1 si no existe). No expone el código.
+    public int getIdByCode(String input) {
         if (input == null || input.isBlank()) {
-            return false;
+            return -1;
         }
- 
-        String query = "SELECT 1 FROM ADMINS_CODES WHERE CODE = ?";
- 
+    
+        String query = "SELECT ID_ADMIN_CODE FROM ADMINS_CODES WHERE CODE = ?";
+    
         try (Connection conn = dbConnect.connect();
              PreparedStatement ps = conn.prepareStatement(query)) {
- 
+            
             ps.setString(1, input.trim());
- 
+            
             try (ResultSet rs = ps.executeQuery()) {
-                return rs.next();  
+                if (rs.next()) {
+                    return rs.getInt("ID_ADMIN_CODE");
+                }
             }
- 
+        
         } catch (SQLException e) {
-            System.out.println("FALLO AL VALIDAR CODIGO DE ADMIN");
+            System.out.println("FALLO AL BUSCAR ID DEL CODIGO");
             e.printStackTrace();
-            return false;
         }
-    }
+        return -1;
+    }    public boolean validateAdminCode(String input) {
+            if (input == null || input.isBlank()) {
+                return false;
+            }
+        
+            String query = "SELECT 1 FROM ADMINS_CODES WHERE CODE = ?";
+        
+            try (Connection conn = dbConnect.connect();
+                 PreparedStatement ps = conn.prepareStatement(query)) {
+                
+                ps.setString(1, input.trim());
+                
+                try (ResultSet rs = ps.executeQuery()) {
+                    return rs.next();  
+                }
+            
+            } catch (SQLException e) {
+                System.out.println("FALLO AL VALIDAR CODIGO DE ADMIN");
+                e.printStackTrace();
+                return false;
+            }
+        }
 }
+

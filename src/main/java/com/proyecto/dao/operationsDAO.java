@@ -143,4 +143,57 @@ public class operationsDAO {
             return false;
         }
     }
+
+    // Registro de cliente: crea el cliente Y su cuenta en un solo paso
+    public boolean registerClient(String name, String password, String phone) {
+
+        try (Connection conn = dbConnect.connect()) {
+
+            conn.setAutoCommit(false);
+
+            try {
+                int idClient;
+
+                // 1) el cliente
+                try (PreparedStatement ps = conn.prepareStatement(
+                        "INSERT INTO CLIENTS (NAME, PASSWORD, PHONE) VALUES (?,?,?)",
+                        Statement.RETURN_GENERATED_KEYS)) {
+
+                    ps.setString(1, name);
+                    ps.setString(2, password);
+                    ps.setString(3, phone);
+                    ps.executeUpdate();
+
+                    try (ResultSet keys = ps.getGeneratedKeys()) {
+                        if (!keys.next()) {
+                            throw new SQLException("No se obtuvo el ID del cliente");
+                        }
+                        idClient = keys.getInt(1);
+                    }
+                }
+
+                // 2) su cuenta: numero de 16 digitos derivado del ID (siempre unico) y saldo 0
+                String accountNumber = String.format("%016d", 4000000000000000L + idClient); // ejemplo: 4000000000000001, 4000000000000002, etc.
+
+                try (PreparedStatement ps = conn.prepareStatement(
+                        "INSERT INTO ACCOUNTS (ID_CLIENT, ACCOUNT_NUMBER, BALANCE) VALUES (?,?,0)")) {
+                    ps.setInt(1, idClient);
+                    ps.setString(2, accountNumber);
+                    ps.executeUpdate();
+                }
+
+                    conn.commit();
+                    return true;
+
+                } catch (SQLException e) {
+                    conn.rollback();
+                    throw e;
+                }
+
+            } catch (SQLException e) {
+                System.out.println("FALLO AL REGISTRAR CLIENTE");
+                e.printStackTrace();
+                return false;
+            }
+        }
 }

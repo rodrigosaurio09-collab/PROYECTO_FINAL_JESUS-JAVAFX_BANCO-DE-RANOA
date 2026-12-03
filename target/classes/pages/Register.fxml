@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.proyecto.controllers.RegisterController"
+      spacing="10.0" alignment="CENTER">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20" />
+    </padding>
+
+    <Label text="Crear cuenta" />
+
+    <Label text="Usuario" />
+    <TextField fx:id="nameField" maxWidth="250" promptText="4 a 20 letras minúsculas" />
+
+    <Label text="Teléfono" />
+    <TextField fx:id="phoneField" maxWidth="250" promptText="10 dígitos" />
+
+    <Label text="Contraseña" />
+    <TextField fx:id="passwordField" maxWidth="250" />
+    <Label text="8 a 20 caracteres, con mayúscula, minúscula, número y un símbolo (@#$%&amp;*!?_.-)"
+           styleClass="hint-label" wrapText="true" maxWidth="300" />
+
+    <Label text="Confirmar contraseña" />
+    <TextField fx:id="confirmField" maxWidth="250" />
+
+    <Label text="Código de administrador" />
+    <TextField fx:id="codeField" maxWidth="250" promptText="Vacío si eres cliente" />
+
+    <Label fx:id="messageLabel" styleClass="error-label" wrapText="true" maxWidth="300" />
+
+    <Button text="Registrarse" onAction="#handleRegister" defaultButton="true" />
+    <Button text="Volver al login" onAction="#handleBack" />
+</VBox>
