@@ -129,4 +129,31 @@ public class accountsDAO {
 
 
 }
+
+    // Busca una cuenta por su número (devuelve null si no existe)
+    public Account getAccountByNumber(String accountNumber) {
+        String query = "SELECT * FROM ACCOUNTS WHERE ACCOUNT_NUMBER = ?";
+
+        try (Connection conn = dbConnect.connect();
+             PreparedStatement ps = conn.prepareStatement(query)) {
+
+            ps.setString(1, accountNumber);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return new Account(
+                        rs.getInt("ID_AC"),
+                        rs.getInt("ID_CLIENT"),
+                        rs.getString("ACCOUNT_NUMBER"),
+                        rs.getDouble("BALANCE")
+                    );
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Fallo al buscar cuenta por número-");
+            e.printStackTrace();
+        }
+        return null;
+    }
 }

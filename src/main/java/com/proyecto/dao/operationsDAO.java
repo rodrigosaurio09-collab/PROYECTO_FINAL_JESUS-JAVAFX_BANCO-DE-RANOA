@@ -81,4 +81,66 @@ public class operationsDAO {
             return false;
         }
     }
+
+    // Transferencia: o se hacen los 4 pasos o no se hace ninguno y chingó a su madre alv
+    public boolean transfer(int idClient, int idAcOrigin, int idAcDest, double amount) {
+        if (amount <= 0 || idAcOrigin == idAcDest) {
+            return false;
+        }
+
+        try (Connection conn = dbConnect.connect()) {
+
+            conn.setAutoCommit(false);
+
+            try {
+                //1.- código de la operación
+                int idCode = insertCode(conn, idClient);
+
+                //2.- restar al origen SOLO si le alcanza el saldo
+                try (PreparedStatement ps = conn.prepareStatement(
+                        "UPDATE ACCOUNTS SET BALANCE = BALANCE - ? WHERE ID_AC = ? AND BALANCE >= ?")) {
+                    ps.setDouble(1, amount);
+                    ps.setInt(2, idAcOrigin);
+                    ps.setDouble(3, amount);
+
+                    if (ps.executeUpdate() == 0) {
+                        throw new SQLException("Saldo insuficiente");
+                    }
+                }
+
+                //3 sumar al destino
+                try (PreparedStatement ps = conn.prepareStatement(
+                        "UPDATE ACCOUNTS SET BALANCE = BALANCE + ? WHERE ID_AC = ?")) {
+                    ps.setDouble(1, amount);
+                    ps.setInt(2, idAcDest);
+
+                    if (ps.executeUpdate() == 0) {
+                        throw new SQLException("La cuenta destino no existe");
+                    }
+                }
+
+                //4.- registrar la transferencia
+                try (PreparedStatement ps = conn.prepareStatement(
+                        "INSERT INTO TRANSFERS (ID_AC_ORIGIN, ID_AC_DEST, ID_CLIENT_CODE, AMOUNT) VALUES (?,?,?,?)")) {
+                    ps.setInt(1, idAcOrigin);
+                    ps.setInt(2, idAcDest);
+                    ps.setInt(3, idCode);
+                    ps.setDouble(4, amount);
+                    ps.executeUpdate();
+                }
+
+                conn.commit();
+                return true;
+
+            } catch (SQLException e) {
+                conn.rollback();   // si algo falló, se deshace todo
+                throw e;
+            }
+
+        } catch (SQLException e) {
+            System.out.println("La transferencia falló con éxito xdxdxd (no se hizo nada)");
+            e.printStackTrace();
+            return false;
+        }
+    }
 }
