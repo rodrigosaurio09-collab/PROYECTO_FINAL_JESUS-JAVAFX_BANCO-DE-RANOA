@@ -132,10 +132,10 @@ public class operationsDAO {
                 conn.commit();
                 return true;
 
-            } catch (SQLException e) {
-                conn.rollback();   // si algo falló, se deshace todo
-                throw e;
-            }
+                } catch (SQLException e) {
+                    conn.rollback();   // si algo falló, se deshace todo
+                    throw e;
+                }
 
         } catch (SQLException e) {
             System.out.println("La transferencia falló con éxito xdxdxd (no se hizo nada)");

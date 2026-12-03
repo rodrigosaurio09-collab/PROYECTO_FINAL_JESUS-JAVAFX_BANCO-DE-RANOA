@@ -35,6 +35,7 @@ public class ClientController {
     @FXML private TableColumn<Movement, String> amountColumn;
     @FXML private TextField amountField;
     @FXML private Label messageLabel;
+    @FXML private TextField destinationField;
 
     private Client client;
     private Account account;
@@ -96,25 +97,15 @@ public class ClientController {
     movementsTable.setItems(FXCollections.observableArrayList(list));
 }
 
-@FXML
+    @FXML
     private void handleDeposit() {
         if (account == null) {
             showMessage("No tienes una cuenta asociada", true);
             return;
         }
 
-        String text = amountField.getText().trim();
-
-        // número positivo con máximo 2 decimales
-        if (!text.matches("^\\d+(\\.\\d{1,2})?$")) { // Validación de monto con máximo 2 decimales, gracias claude.
-            
-            showMessage("Escribe un monto válido (ej. 250 o 250.50)", true);
-            return;
-        }
-
-        double amount = Double.parseDouble(text);
-        if (amount <= 0) {
-            showMessage("El monto debe ser mayor a 0", true);
+        double amount = readAmount();
+        if (amount < 0) {
             return;
         }
 
@@ -128,10 +119,75 @@ public class ClientController {
             showMessage("No se pudo realizar el depósito", true);
         }
     }
+        private void showMessage(String text, boolean isError) {
+            messageLabel.getStyleClass().removeAll("error-label", "success-label");
+            messageLabel.getStyleClass().add(isError ? "error-label" : "success-label");
+            messageLabel.setText(text);
+        }
 
-    private void showMessage(String text, boolean isError) {
-        messageLabel.getStyleClass().removeAll("error-label", "success-label");
-        messageLabel.getStyleClass().add(isError ? "error-label" : "success-label");
-        messageLabel.setText(text);
+    // Lee y valida el monto; devuelve -1 si es inválido (y muestra el mensaje)
+    private double readAmount() {
+        String text = amountField.getText().trim();
+
+        if (!text.matches("^\\d+(\\.\\d{1,2})?$")) { // Validación de monto con máximo 2 decimales, gracias claude.
+            showMessage("Escribe un monto válido (ej. 250 o 250.50)", true);
+            return -1; // Devuelve -1 para indicar que el monto es inválido
+        }
+
+        double amount = Double.parseDouble(text);
+        if (amount <= 0) {
+            showMessage("El monto debe ser mayor a 0", true);
+            return -1;// Devuelve -1 para indicar que el monto es inválido
+        }
+        return amount;
+    }    
+
+
+        @FXML
+    private void handleTransfer() {
+        if (account == null) {
+            showMessage("No tienes una cuenta asociada", true); //como llegaría hasta aquí si no tiene cuenta? no sé, pero por si acaso :v
+            return;
+        }
+
+        double amount = readAmount();
+        if (amount < 0) {
+            return;
+        }
+
+        String destNumber = destinationField.getText().trim();
+
+        if (destNumber.isEmpty()) {
+            showMessage("Escribe la cuenta destino", true);
+            return;
+        }
+
+        if (destNumber.equals(account.getAccountNumber())) {
+            showMessage("No puedes transferirte a tu propia cuenta", true);
+            return;
+        }
+
+        Account dest = new accountsDAO().getAccountByNumber(destNumber);
+        if (dest == null) {
+            showMessage("La cuenta destino no existe", true);
+            return;
+        }
+
+        if (amount > account.getBalance()) {
+            showMessage("Saldo insuficiente", true);
+            return;
+        }
+
+        boolean ok = new operationsDAO().transfer(client.getId(), account.getId(), dest.getId(), amount);
+
+        if (ok) {
+            amountField.clear();
+            destinationField.clear();
+            refreshAccount();
+            showMessage("Transferencia realizada", false);
+        } else {
+            showMessage("No se pudo realizar la transferencia", true);
+        }
     }
 }
+

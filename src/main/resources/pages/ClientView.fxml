@@ -28,10 +28,14 @@
 
     <HBox spacing="10.0" alignment="CENTER">
         <TextField fx:id="amountField" promptText="Monto" prefWidth="150.0" />
-        <Button text="Depositar" onAction="#handleDeposit" />
+        <TextField fx:id="destinationField" promptText="Cuenta destino (solo transferir)" prefWidth="260.0" />
     </HBox>
-    
+
+    <HBox spacing="10.0" alignment="CENTER">
+        <Button text="Depositar" onAction="#handleDeposit" />
+        <Button text="Transferir" onAction="#handleTransfer" />
+    </HBox>
     <Label fx:id="messageLabel" />
 
-    <Button text="Cerrar sesión" onAction="#handleLogout" />
+    <Label text="(transferir)Intenta: '2000000000000002'" styleClass="hint-label"/>
 </VBox>
