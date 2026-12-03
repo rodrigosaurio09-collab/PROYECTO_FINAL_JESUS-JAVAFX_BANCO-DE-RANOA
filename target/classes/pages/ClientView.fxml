@@ -26,5 +26,12 @@
         </columns>
     </TableView>
 
+    <HBox spacing="10.0" alignment="CENTER">
+        <TextField fx:id="amountField" promptText="Monto" prefWidth="150.0" />
+        <Button text="Depositar" onAction="#handleDeposit" />
+    </HBox>
+    
+    <Label fx:id="messageLabel" />
+
     <Button text="Cerrar sesión" onAction="#handleLogout" />
 </VBox>
