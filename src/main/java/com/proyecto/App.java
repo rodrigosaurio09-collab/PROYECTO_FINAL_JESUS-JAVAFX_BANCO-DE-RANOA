@@ -169,7 +169,7 @@ System.out.println("Eliminado: " + new clientsDAO().deleteClient(5));
             return;
         }
     
-        Scene scene = new Scene(root, 800, 600);    
+        Scene scene = new Scene(root, 1200, 900);    
         scene.getStylesheets().add(getClass().getResource("/CSS/styles.css").toExternalForm());
         stage.setScene(scene);
         stage.show();

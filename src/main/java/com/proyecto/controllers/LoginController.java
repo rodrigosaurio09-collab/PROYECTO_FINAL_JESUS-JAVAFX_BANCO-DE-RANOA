@@ -57,7 +57,7 @@ public class LoginController {
         
     }
             //abre la pantalla del cliente y le pasa el objeto Client
-           private void openClientView(Client client) {
+    private void openClientView(Client client) {
             try {
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("/pages/ClientView.fxml"));
                     Parent root = loader.load();
@@ -66,15 +66,16 @@ public class LoginController {
                     controller.setClient(client); //llama los datos del cliente y los muestra en la pantalla antes de abrirla
 
                     Stage stage = (Stage) usernameField.getScene().getWindow();
-                    Scene scene = new Scene(root, 600, 450);
+                    Scene scene = new Scene(root);
                     scene.getStylesheets().add(getClass().getResource("/CSS/styles.css").toExternalForm());
                     stage.setScene(scene); // Cambia la escena actual a la vista del cliente con los datos ya cargados
+                    stage.sizeToScene(); //
 
             } catch (IOException e) {
 
                 e.printStackTrace();
 
-            errorLabel.setText("No se pudo abrir la pantalla del cliente");
+            errorLabel.setText("La aplicación falló con exito xdxdxd (Error al abrir la pantalla del cliente)");
     }
 }
 

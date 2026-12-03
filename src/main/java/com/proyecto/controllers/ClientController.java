@@ -44,7 +44,7 @@ public class ClientController {
     //ahora sí, este método se llama desde el LoginController para pasarle el objeto Client al abrir la vista del cliente
     public void setClient(Client client) {
         this.client = client;
-        welcomeLabel.setText("Bienvenido, " + client.getName());
+        welcomeLabel.setText("Bienvenido, " + client.getName().toUpperCase());
         refreshAccount();
     }
 
@@ -68,9 +68,11 @@ public class ClientController {
             Parent root = loader.load();
 
             Stage stage = (Stage) welcomeLabel.getScene().getWindow();
-            Scene scene = new Scene(root, 700, 650);
+            Scene scene = new Scene(root, 400, 1000);
             scene.getStylesheets().add(getClass().getResource("/CSS/styles.css").toExternalForm());
             stage.setScene(scene);
+//            stage.sizeToScene(); //
+
 
         } catch (IOException e) {
             e.printStackTrace();

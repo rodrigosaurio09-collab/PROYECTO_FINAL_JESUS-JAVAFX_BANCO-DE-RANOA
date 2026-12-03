@@ -1,12 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
 
 <VBox xmlns="http://javafx.com/javafx"
 
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.proyecto.controllers.LoginController"
       spacing="10.0" alignment="CENTER">
+      
+
+    <ImageView fitWidth="350.0" preserveRatio="true">
+      <image>
+          <Image url="@../images/OrstedCorp.png" />
+      </image>
+    </ImageView>
 
     <Label text="Ingresa tu usuario" />
     <TextField fx:id="usernameField" maxWidth="267" />

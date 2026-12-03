@@ -91,9 +91,6 @@ public class admins_codesDAO {
         }
     }
 
-
-    // VALIDATE (esta madre devuelve true si el codigo existe y no ha sido usado, false si no existe o ya fue usado)
-
     // Devuelve el ID del código (o -1 si no existe). No expone el código.
     public int getIdByCode(String input) {
         if (input == null || input.isBlank()) {

@@ -2,6 +2,8 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+
 
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
@@ -11,6 +13,12 @@
     <padding>
         <Insets top="20" right="20" bottom="20" left="20" />
     </padding>
+
+    <ImageView fitWidth="350.0" preserveRatio="true">
+      <image>
+          <Image url="@../images/OrstedCorp.png" />
+      </image>
+    </ImageView>
 
     <Label text="Crear cuenta" />
 
