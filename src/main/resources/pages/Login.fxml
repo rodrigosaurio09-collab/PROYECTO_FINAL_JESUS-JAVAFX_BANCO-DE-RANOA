@@ -12,8 +12,14 @@
     <TextField fx:id="usernameField" maxWidth="267" />
 
     <Label text="Ingresa tu contraseña" />
-    <PasswordField fx:id="passwordField" maxWidth="267" />
+    <TextField fx:id="passwordField" maxWidth="267" />
+
 
     <Label fx:id="errorLabel" styleClass="error-label" />
     <Button text="Iniciar sesión" onAction="#handleLogin" defaultButton="true" />
+
+
+    <Label text=""/>
+    <Label text="intenta: pepe / 123456" styleClass="hint-label" />
+    <Label text="intenta: admin1 / 123456" styleClass="hint-label" />
 </VBox>

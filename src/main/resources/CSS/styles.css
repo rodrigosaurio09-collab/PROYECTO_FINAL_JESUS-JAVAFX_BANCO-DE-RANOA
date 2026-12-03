@@ -1,3 +1,7 @@
+/*POR ALGÚN PERRO MOTIVO CSS RECOMIENDA PONER LOS -FX-... JUNTO A LOS NORMALES
+Y NO PIENSO CONTRADECIRLO >:v
+*/
+
 .root{
 
     -fx-background-color: #e1e1e1;
@@ -35,9 +39,27 @@
     -fx-background-color: #701d7b;
     background-color: #701d7b;
 }
-
+/*el texto de error cuando los datos no coinciden*/
 .error-label {
     -fx-text-fill: #c0392b;
     -fx-font-size: 14px;
     font-size: 14px;
+
+
+}
+/*el label que muestra el saldo del cliente mamón*/
+.balance-label {
+    -fx-font-size: 28px;
+    font-size: 28px;
+
+    -fx-font-weight: bold;
+    font-weight: bold;
+
+    
+}
+/*para que los labels de hint se muestren en chiquito y en gris*/
+.hint-label {
+    -fx-font-size: 12px;
+    font-size: 12px;
+    -fx-text-fill: #777777;
 }

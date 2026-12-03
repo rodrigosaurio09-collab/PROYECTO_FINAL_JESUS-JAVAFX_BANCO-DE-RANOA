@@ -10,10 +10,16 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 
+import java.io.IOException;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+
 public class LoginController {
 
     @FXML private TextField usernameField;
-    @FXML private PasswordField passwordField;
+    @FXML private TextField passwordField;
     @FXML private Label errorLabel;
 
     @FXML
@@ -30,7 +36,9 @@ public class LoginController {
         Client client = new clientsDAO().getClientByName(name);
         if (client != null && client.getPassword().equals(password)) {
             errorLabel.setText("");
-            System.out.println("Login CLIENTE: " + client.getName());//SOUT Temporal pa calar que jala el login
+//            System.out.println("Login CLIENTE: " + client.getName());//SOUT Temporal pa calar que jala el login
+
+              openClientView(client);
             return;
         }
 
@@ -44,6 +52,29 @@ public class LoginController {
 
         //mismo mensaje si falla el usuario o la contraseña
         errorLabel.setText("Usuario o contraseña incorrectos");
+ 
+        
     }
+            //abre la pantalla del cliente y le pasa el objeto Client
+           private void openClientView(Client client) {
+            try {
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/pages/ClientView.fxml"));
+                    Parent root = loader.load();
+
+                    ClientController controller = loader.getController();
+                    controller.setClient(client); //llama los datos del cliente y los muestra en la pantalla antes de abrirla
+
+                    Stage stage = (Stage) usernameField.getScene().getWindow();
+                    Scene scene = new Scene(root, 600, 450);
+                    scene.getStylesheets().add(getClass().getResource("/CSS/styles.css").toExternalForm());
+                    stage.setScene(scene); // Cambia la escena actual a la vista del cliente con los datos ya cargados
+
+            } catch (IOException e) {
+
+                e.printStackTrace();
+                
+            errorLabel.setText("No se pudo abrir la pantalla del cliente");
+    }
+}
 
 }

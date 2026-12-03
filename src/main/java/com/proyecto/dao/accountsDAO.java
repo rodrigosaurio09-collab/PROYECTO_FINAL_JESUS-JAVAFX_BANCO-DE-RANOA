@@ -93,4 +93,40 @@ public class accountsDAO {
         }
     }
 
+    //Busca la cuenta de un cliente (devuelve null si no tiene)
+    public Account getAccountByClientId(int idClient) {
+        String query = "SELECT * FROM ACCOUNTS WHERE ID_CLIENT = ?";
+
+        try (Connection conn = dbConnect.connect();
+             PreparedStatement ps = conn.prepareStatement(query)) {
+
+            ps.setInt(1, idClient);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+
+                if (rs.next()) {
+
+                    return new Account(
+
+
+                        rs.getInt("ID_AC"),
+                        rs.getInt("ID_CLIENT"),
+                        rs.getString("ACCOUNT_NUMBER"),
+                        rs.getDouble("BALANCE")
+                    );
+
+
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println("FALLO AL BUSCAR CUENTA");
+            e.printStackTrace();
+        }
+        return null;
+
+
+
+}
 }
