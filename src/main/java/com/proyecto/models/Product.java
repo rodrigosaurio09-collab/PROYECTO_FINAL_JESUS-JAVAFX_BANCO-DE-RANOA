@@ -8,7 +8,7 @@ public class Product {
     private int cantidad;
 
 
-//daros que bienen de DB
+//datos que vienen de DB
     public Product(int id, String name, double price, int quantity){
 
         this.id = id;;

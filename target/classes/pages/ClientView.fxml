@@ -39,10 +39,6 @@
 
     <Label text="(transferir)Intenta: '2000000000000002'" styleClass="hint-label"/>
 
-     <HBox spacing="10.0" alignment="CENTER">
-        <Button text="Depositar" onAction="#handleDeposit" />
-        <Button text="Transferir" onAction="#handleTransfer" />
-    </HBox>
     <Label fx:id="messageLabel" />
 
     <Button text="Cerrar sesión" onAction="#handleLogout" />
