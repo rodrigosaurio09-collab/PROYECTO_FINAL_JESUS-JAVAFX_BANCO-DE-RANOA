@@ -4,8 +4,8 @@ Y NO PIENSO CONTRADECIRLO >:v
 
 .root{
 
-    -fx-background-color: #e1e1e1;
-    background-color: #e1e1e1;
+    -fx-background-color: #181720;
+    background-color: #181720;
     -fx-font-family: comic sans ms;
     font-family: comic sans ms;
 }
@@ -14,17 +14,17 @@ Y NO PIENSO CONTRADECIRLO >:v
     -fx-font-size: 20px;
     font-size: 20px;
 
-    -fx-text-fill: #333333;
+    -fx-text-fill: #f6f6f6;
 
 
 }
 
 
 .button{
-    -fx-background-color: #952aa3;
-    background-color: #952aa3;
+    -fx-background-color: #fbfbfb;
+    background-color: #fbfbfb;
 
-    -fx-text-fill: white;
+    -fx-text-fill: rgb(31, 31, 31);
 
     -fx-font-size: 20px;
     font-size: 20px;
@@ -61,5 +61,5 @@ Y NO PIENSO CONTRADECIRLO >:v
 .hint-label {
     -fx-font-size: 12px;
     font-size: 12px;
-    -fx-text-fill: #777777;
+    -fx-text-fill: #cccccc;
 }
