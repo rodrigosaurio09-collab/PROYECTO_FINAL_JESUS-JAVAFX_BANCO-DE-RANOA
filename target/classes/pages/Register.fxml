@@ -14,19 +14,19 @@
         <Insets top="20" right="20" bottom="20" left="20" />
     </padding>
 
-    <ImageView fitWidth="350.0" preserveRatio="true">
+    <ImageView fitWidth="200.0" preserveRatio="true">
       <image>
-          <Image url="@../images/OrstedCorp.png" />
+          <Image url="@../images/god_dragon.png" />
       </image>
     </ImageView>
 
     <Label text="Crear cuenta" />
 
     <Label text="Usuario" />
-    <TextField fx:id="nameField" maxWidth="250" promptText="4 a 20 letras minúsculas" />
+    <TextField fx:id="nameField" maxWidth="267" promptText="4 a 20 letras minúsculas" />
 
     <Label text="Teléfono" />
-    <TextField fx:id="phoneField" maxWidth="250" promptText="10 dígitos" />
+    <TextField fx:id="phoneField" maxWidth="267" promptText="10 dígitos" />
 
     <Label text="Contraseña" />
     <TextField fx:id="passwordField" maxWidth="250" />

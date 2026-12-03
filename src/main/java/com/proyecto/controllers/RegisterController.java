@@ -89,6 +89,6 @@ public class RegisterController {
 
     @FXML
     private void handleBack() {
-        SceneUtil.switchTo(nameField, "/pages/Login.fxml", 400, 1000);
+        SceneUtil.switchTo(nameField, "/pages/Login.fxml", 550, 1000);
     }
 }

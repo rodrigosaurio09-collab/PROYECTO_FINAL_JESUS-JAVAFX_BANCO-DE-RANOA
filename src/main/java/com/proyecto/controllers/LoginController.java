@@ -66,7 +66,7 @@ public class LoginController {
                     controller.setClient(client); //llama los datos del cliente y los muestra en la pantalla antes de abrirla
 
                     Stage stage = (Stage) usernameField.getScene().getWindow();
-                    Scene scene = new Scene(root);
+                    Scene scene = new Scene(root, 550, 1000);
                     scene.getStylesheets().add(getClass().getResource("/CSS/styles.css").toExternalForm());
                     stage.setScene(scene); // Cambia la escena actual a la vista del cliente con los datos ya cargados
                     stage.sizeToScene(); //
@@ -81,6 +81,6 @@ public class LoginController {
 
     @FXML
     private void goToRegister() {
-        SceneUtil.switchTo(usernameField, "/pages/Register.fxml", 450, 760);
+        SceneUtil.switchTo(usernameField, "/pages/Register.fxml", 550, 1000);
 }
 }

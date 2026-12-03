@@ -7,7 +7,8 @@
 
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.proyecto.controllers.LoginController"
-      spacing="10.0" alignment="CENTER">
+      spacing="10.0" alignment="CENTER"
+      >
       
 
     <ImageView fitWidth="350.0" preserveRatio="true">

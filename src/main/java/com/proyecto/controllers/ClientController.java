@@ -68,7 +68,7 @@ public class ClientController {
             Parent root = loader.load();
 
             Stage stage = (Stage) welcomeLabel.getScene().getWindow();
-            Scene scene = new Scene(root, 400, 1000);
+            Scene scene = new Scene(root, 550, 1000);
             scene.getStylesheets().add(getClass().getResource("/CSS/styles.css").toExternalForm());
             stage.setScene(scene);
 //            stage.sizeToScene(); //
