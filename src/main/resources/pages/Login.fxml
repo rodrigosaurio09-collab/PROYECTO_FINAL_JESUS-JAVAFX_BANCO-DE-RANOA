@@ -19,7 +19,6 @@
     <Button text="Iniciar sesión" onAction="#handleLogin" defaultButton="true" />
 
 
-    <Label text=""/>
     <Label text="intenta: pepe / 123456" styleClass="hint-label" />
     <Label text="intenta: admin1 / 123456" styleClass="hint-label" />
 </VBox>
