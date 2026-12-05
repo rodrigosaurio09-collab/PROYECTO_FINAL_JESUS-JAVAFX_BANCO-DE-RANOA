@@ -8,6 +8,8 @@ import com.proyecto.dao.clientsDAO;
 import com.proyecto.models.Account;
 import com.proyecto.models.Admin;
 import com.proyecto.models.Client;
+import com.proyecto.dao.movementsDAO;
+import com.proyecto.models.Movement;
 
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -19,6 +21,11 @@ import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
+
+
 
 public class AdminController {
 
@@ -26,6 +33,12 @@ public class AdminController {
     @FXML private ListView<Client> clientsListView;
     @FXML private TextField accountNumberField;
     @FXML private Label messageLabel;
+    @FXML private Label historyLabel;
+    @FXML private TableView<Movement> movementsTable;
+    @FXML private TableColumn<Movement, String> dateColumn;
+    @FXML private TableColumn<Movement, String> typeColumn;
+    @FXML private TableColumn<Movement, String> detailColumn;
+    @FXML private TableColumn<Movement, String> amountColumn;
 
     private Admin admin;
 
@@ -52,6 +65,15 @@ public class AdminController {
             }
         });
         clientsListView.setPlaceholder(new Label("Sin clientes registrados"));
+        dateColumn.setCellValueFactory(new PropertyValueFactory<>("date"));
+        typeColumn.setCellValueFactory(new PropertyValueFactory<>("type"));
+        detailColumn.setCellValueFactory(new PropertyValueFactory<>("detail"));
+        amountColumn.setCellValueFactory(new PropertyValueFactory<>("amountText"));
+        movementsTable.setPlaceholder(new Label("Selecciona un cliente"));
+
+        // Cada vez que el admin selecciona un cliente, se carga su historial
+        clientsListView.getSelectionModel().selectedItemProperty()
+    .addListener((obs, oldClient, newClient) -> loadHistory(newClient));
     }
 
     private void refreshClients() {
@@ -85,15 +107,21 @@ public class AdminController {
         if (selected == null) {
             showMessage("Selecciona un cliente de la lista", true);
             return;
-        }
-
-        // Reemplaza deleteClient por el  client dao que esta 
+        }   
+    
+        Account account = new accountsDAO().getAccountByClientId(selected.getId());
+        if (account != null && account.getBalance() != 0) {
+            showMessage("Solo se puede eliminar una cuenta con saldo en 0", true);
+            return;
+        }   
+    
         boolean deleted = new clientsDAO().deleteClient(selected.getId());
         if (deleted) {
             refreshClients();
-            showMessage("este cliente ha sido elimindado ^^", false);
+            loadHistory(null);
+            showMessage("Cliente eliminado", false);
         } else {
-            showMessage("No podemos eliminar esta cuenta por el momento", true);
+            showMessage("No se pudo eliminar al cliente", true);
         }
     }
 
@@ -118,4 +146,25 @@ public class AdminController {
         messageLabel.getStyleClass().add(isError ? "error-label" : "success-label");
         messageLabel.setText(text);
     }
+    private void loadHistory(Client client) {
+    movementsTable.getItems().clear();
+
+    if (client == null) {
+        historyLabel.setText("Historial");
+        return;
+    }
+
+    Account account = new accountsDAO().getAccountByClientId(client.getId());
+
+    if (account == null) {
+        historyLabel.setText("Historial de " + client.getName() + " (sin cuenta)");
+        return;
+    }
+
+    historyLabel.setText(String.format("Historial de %s (saldo: $%.2f)",
+            client.getName(), account.getBalance()));
+
+    movementsTable.setItems(FXCollections.observableArrayList(
+            new movementsDAO().getMovementsByAccount(account.getId())));
+}
 }

@@ -2,6 +2,7 @@ com/proyecto/dao/transfersDAO.class
 com/proyecto/models/AdminCode.class
 com/proyecto/dao/depositsDAO.class
 com/proyecto/dao/productDAO.class
+com/proyecto/controllers/AdminController$1.class
 com/proyecto/controllers/ProductController.class
 com/proyecto/models/Account.class
 com/proyecto/controllers/ClientController.class
@@ -20,6 +21,7 @@ com/proyecto/models/Client.class
 com/proyecto/models/Product.class
 com/proyecto/models/Transfer.class
 com/proyecto/SystemInfo.class
+com/proyecto/controllers/AdminController.class
 com/proyecto/models/ClientCode.class
 com/proyecto/dao/adminsDAO.class
 com/proyecto/dao/movementsDAO.class

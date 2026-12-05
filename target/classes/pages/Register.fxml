@@ -16,7 +16,7 @@
 
     <ImageView fitWidth="200.0" preserveRatio="true">
       <image>
-          <Image url="@../images/god_dragon.png" />
+          <Image url="@../images/migurd_necklace.png" />
       </image>
     </ImageView>
 

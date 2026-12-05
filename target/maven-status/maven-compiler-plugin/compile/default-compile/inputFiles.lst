@@ -14,6 +14,7 @@
 /home/endersoldier0920/Documents/Clases_JAVA/banco_de_ranoa/src/main/java/com/proyecto/App.java
 /home/endersoldier0920/Documents/Clases_JAVA/banco_de_ranoa/src/main/java/com/proyecto/dao/movementsDAO.java
 /home/endersoldier0920/Documents/Clases_JAVA/banco_de_ranoa/src/main/java/com/proyecto/dao/operationsDAO.java
+/home/endersoldier0920/Documents/Clases_JAVA/banco_de_ranoa/src/main/java/com/proyecto/controllers/AdminController.java
 /home/endersoldier0920/Documents/Clases_JAVA/banco_de_ranoa/src/main/java/com/proyecto/models/Movement.java
 /home/endersoldier0920/Documents/Clases_JAVA/banco_de_ranoa/src/main/java/com/proyecto/controllers/MainController.java
 /home/endersoldier0920/Documents/Clases_JAVA/banco_de_ranoa/src/main/java/com/proyecto/models/Transfer.java

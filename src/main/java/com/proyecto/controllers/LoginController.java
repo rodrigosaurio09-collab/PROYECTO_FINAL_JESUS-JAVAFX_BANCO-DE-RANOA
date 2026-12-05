@@ -47,7 +47,9 @@ public class LoginController {
         Admin admin = new adminsDAO().getAdminByName(name);
         if (admin != null && admin.getPassword().equals(password)) {
             errorLabel.setText("");
-            System.out.println("Login ADMIN: " + admin.getName());  //SOUT Temporal pa calar que jala el login
+//            System.out.println("Login ADMIN: " + admin.getName());  //SOUT Temporal pa calar que jala el login
+
+            openAdminView(admin);
             return;
         }
 
@@ -78,6 +80,27 @@ public class LoginController {
             errorLabel.setText("La aplicación falló con exito xdxdxd (Error al abrir la pantalla del cliente)");
     }
 }
+
+    private void openAdminView(Admin admin) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/pages/AdminView.fxml"));
+            Parent root = loader.load();
+
+            AdminController controller = loader.getController();
+            controller.setAdmin(admin);
+
+            Stage stage = (Stage) usernameField.getScene().getWindow();
+            Scene scene = new Scene(root);
+            scene.getStylesheets().add(getClass().getResource("/CSS/styles.css").toExternalForm());
+            stage.setScene(scene);
+            stage.sizeToScene();
+            stage.centerOnScreen();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            errorLabel.setText("No se pudo abrir la pantalla del admin");
+        }
+    }
 
     @FXML
     private void goToRegister() {
