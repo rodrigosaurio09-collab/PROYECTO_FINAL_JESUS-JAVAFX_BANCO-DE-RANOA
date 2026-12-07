@@ -5,7 +5,6 @@ import com.proyecto.dao.admins_codesDAO;
 import com.proyecto.dao.adminsDAO;
 import com.proyecto.dao.clientsDAO;
 import com.proyecto.dao.operationsDAO;
-import com.proyecto.models.Admin;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -61,6 +60,12 @@ public class RegisterController {
             return;
         }
 
+        // 2.5) El teléfono tampoco se puede repetir (ni entre clientes ni entre admins)
+        if (new clientsDAO().phoneExists(phone) || new adminsDAO().phoneExists(phone)) {
+            messageLabel.setText("Ese teléfono ya está registrado");
+            return;
+        }
+
         // 3) ¿Admin o cliente?
         boolean ok;
 
@@ -70,10 +75,10 @@ public class RegisterController {
             int idCode = new admins_codesDAO().getIdByCode(code);
 
             if (idCode == -1) {
-                messageLabel.setText("Código de administrador incorrecto");
+                messageLabel.setText("Código de administrador incorrecto o ya utilizado");
                 return;   // NO se registra como cliente
             }
-            ok = new adminsDAO().insertAdmin(new Admin(idCode, name, password, phone));
+            ok = new operationsDAO().registerAdmin(idCode, name, password, phone);
         }
 
         if (ok) {

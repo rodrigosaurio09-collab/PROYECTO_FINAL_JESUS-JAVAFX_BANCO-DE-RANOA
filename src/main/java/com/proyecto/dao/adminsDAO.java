@@ -123,4 +123,24 @@ public class adminsDAO {
          }
     return null;
 }
+
+    // Revisa si el telefono ya esta registrado (PHONE es UNIQUE en la DB)
+    public boolean phoneExists(String phone) {
+        String query = "SELECT 1 FROM ADMINS WHERE PHONE = ?";
+
+        try (Connection conn = dbConnect.connect();
+             PreparedStatement ps = conn.prepareStatement(query)) {
+
+            ps.setString(1, phone);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+
+        } catch (SQLException e) {
+            System.out.println("FALLO AL VALIDAR TELEFONO");
+            e.printStackTrace();
+            return true; // ante la duda, no dejamos registrar
+        }
+    }
 }

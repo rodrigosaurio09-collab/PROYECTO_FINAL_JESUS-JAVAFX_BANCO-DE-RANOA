@@ -196,4 +196,47 @@ public class operationsDAO {
                 return false;
             }
         }
+
+    // Registro de admin: marca el código como usado Y crea al admin en un solo paso
+    public boolean registerAdmin(int idCode, String name, String password, String phone) {
+
+        try (Connection conn = dbConnect.connect()) {
+
+            conn.setAutoCommit(false);
+
+            try {
+                // 1) el código solo sirve si todavía no se ha usado
+                try (PreparedStatement ps = conn.prepareStatement(
+                        "UPDATE ADMINS_CODES SET USED = 1 WHERE ID_ADMIN_CODE = ? AND USED = 0")) {
+                    ps.setInt(1, idCode);
+
+                    if (ps.executeUpdate() == 0) {
+                        throw new SQLException("El codigo ya fue usado");
+                    }
+                }
+
+                // 2) el admin
+                try (PreparedStatement ps = conn.prepareStatement(
+                        "INSERT INTO ADMINS (ID_ADMIN_CODE, NAME, PASSWORD, PHONE) VALUES (?,?,?,?)")) {
+                    ps.setInt(1, idCode);
+                    ps.setString(2, name);
+                    ps.setString(3, password);
+                    ps.setString(4, phone);
+                    ps.executeUpdate();
+                }
+
+                conn.commit();
+                return true;
+
+            } catch (SQLException e) {
+                conn.rollback();
+                throw e;
+            }
+
+        } catch (SQLException e) {
+            System.out.println("FALLO AL REGISTRAR ADMIN");
+            e.printStackTrace();
+            return false;
+        }
+    }
 }

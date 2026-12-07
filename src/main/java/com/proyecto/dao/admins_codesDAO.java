@@ -97,7 +97,7 @@ public class admins_codesDAO {
             return -1;
         }
     
-        String query = "SELECT ID_ADMIN_CODE FROM ADMINS_CODES WHERE CODE = ?";
+        String query = "SELECT ID_ADMIN_CODE FROM ADMINS_CODES WHERE CODE = ? AND USED = 0";
     
         try (Connection conn = dbConnect.connect();
              PreparedStatement ps = conn.prepareStatement(query)) {
@@ -120,7 +120,7 @@ public class admins_codesDAO {
                 return false;
             }
         
-            String query = "SELECT 1 FROM ADMINS_CODES WHERE CODE = ?";
+            String query = "SELECT 1 FROM ADMINS_CODES WHERE CODE = ? AND USED = 0";
         
             try (Connection conn = dbConnect.connect();
                  PreparedStatement ps = conn.prepareStatement(query)) {
